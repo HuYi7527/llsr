@@ -1,0 +1,1211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>莲莲，生日快乐</title>
+<link rel="icon" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TdGqbraSsoF79oxT9ptcNJQsnrb" type="image/jpeg">
+<meta name="description" content="妹妹 · 十八岁生日快乐，一份来自哥哥的生日祝福">
+<meta property="og:title" content="你有一份来自哥哥的生日祝福">
+<meta property="og:description" content="妹妹 · 十八岁生日快乐">
+<meta property="og:image" content="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TdGqbraSsoF79oxT9ptcNJQsnrb">
+<meta property="og:url" content="https://huyi7527.github.io/llsr/">
+<meta property="og:type" content="website">
+<meta itemprop="name" content="你有一份来自哥哥的生日祝福">
+<meta itemprop="description" content="妹妹 · 十八岁生日快乐">
+<meta itemprop="image" content="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TdGqbraSsoF79oxT9ptcNJQsnrb">
+<link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
+<style>
+:root{
+  --bg1:#102c1d; --bg2:#0c2216; --bg3:#07150e;
+  --mint:#9be8bf; --green:#63d692; --leaf:#3fae6e; --lime:#e6f5c0;
+  --lilac:#c9aef0; --gold:#ecd9a8; --soft:#d6f2e0;
+  --ink:#f1fff6; --sub:#c4dfcf; --muted:#93b8a1;
+  --card:rgba(255,255,255,.08); --line:rgba(180,235,200,.18);
+}
+body[data-theme="pink"]{
+  --bg1:#2e1420; --bg2:#220e17; --bg3:#160810;
+  --mint:#ffc4d6; --green:#f58fb3; --leaf:#d95f8f; --lime:#ffe6ec;
+  --lilac:#e6b8f0; --gold:#ffe0b0; --soft:#ffe9f0;
+  --ink:#fff4f7; --sub:#f2cdd8; --muted:#bd8f9e;
+  --card:rgba(255,255,255,.08); --line:rgba(255,180,200,.18);
+}
+body[data-theme="violet"]{
+  --bg1:#1f1630; --bg2:#171026; --bg3:#0e0a1a;
+  --mint:#c9aef0; --green:#a885e8; --leaf:#7d57c9; --lime:#e9dcf7;
+  --lilac:#9be8bf; --gold:#ecd9a8; --soft:#e9def7;
+  --ink:#f6f1ff; --sub:#d3c6ea; --muted:#9787b5;
+  --card:rgba(255,255,255,.08); --line:rgba(200,170,240,.18);
+}
+body[data-theme="ocean"]{
+  --bg1:#10242e; --bg2:#0c1b22; --bg3:#07131a;
+  --mint:#9bd8e8; --green:#63c4d6; --leaf:#3f9eae; --lime:#e0f2f5;
+  --lilac:#c9aef0; --gold:#ecd9a8; --soft:#dceef2;
+  --ink:#f1fbff; --sub:#c2dce2; --muted:#8faab5;
+  --card:rgba(255,255,255,.08); --line:rgba(160,220,235,.18);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:"Noto Sans SC",system-ui,-apple-system,sans-serif;
+  color:var(--ink); background:var(--bg3); overflow-x:hidden; min-height:100vh;
+}
+#bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+.aurora{position:fixed;inset:0;z-index:-1;
+  background:
+    radial-gradient(1200px 800px at 12% 8%, color-mix(in srgb,var(--leaf) 36%,transparent), transparent 60%),
+    radial-gradient(1000px 700px at 88% 22%, color-mix(in srgb,var(--mint) 20%,transparent), transparent 55%),
+    radial-gradient(900px 900px at 50% 96%, color-mix(in srgb,var(--lilac) 16%,transparent), transparent 60%),
+    linear-gradient(180deg,var(--bg1),var(--bg3) 72%);
+}
+.orb{position:fixed;border-radius:50%;filter:blur(60px);z-index:-1;pointer-events:none;opacity:.35}
+.orb.o1{width:340px;height:340px;background:var(--leaf);top:12%;left:-8%;animation:drift 16s ease-in-out infinite}
+.orb.o2{width:300px;height:300px;background:var(--lilac);bottom:10%;right:-6%;animation:drift 20s ease-in-out infinite reverse}
+@keyframes drift{0%,100%{transform:translate(0,0)}50%{transform:translate(30px,-30px)}}
+.wrap{position:relative;z-index:2;max-width:1080px;margin:0 auto;padding:0 20px}
+
+/* ===== 顶部导航 ===== */
+nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
+  background:color-mix(in srgb,var(--bg2) 62%,transparent);border-bottom:1px solid var(--line)}
+.nav-inner{max-width:1080px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Noto Serif SC",serif;font-weight:700;letter-spacing:1px;white-space:nowrap}
+.brand .dot{width:10px;height:10px;border-radius:50%;background:var(--mint);box-shadow:0 0 12px var(--mint);flex:none;animation:pulse 2s infinite}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.3)}}
+.nav-links{display:flex;gap:18px;flex-wrap:wrap}
+.nav-links a{color:var(--sub);text-decoration:none;font-size:13.5px;white-space:nowrap;transition:.2s}
+.nav-links a:hover{color:var(--mint)}
+.nav-right{display:flex;align-items:center;gap:12px}
+.theme-btn{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:17px;display:flex;align-items:center;justify-content:center;transition:.2s;flex:none}
+.theme-btn:hover{background:rgba(155,232,191,.18);transform:rotate(20deg)}
+.clock{text-align:right;font-variant-numeric:tabular-nums;line-height:1.3}
+.clock .time{font-size:17px;font-weight:600;color:var(--mint);letter-spacing:1px;white-space:nowrap}
+.clock .date{font-size:12px;color:var(--sub);white-space:nowrap}
+
+/* ===== Hero ===== */
+header{padding:56px 0 30px}
+.badge-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:28px}
+.badge{padding:7px 16px;border:1px solid var(--line);border-radius:999px;font-size:13px;color:var(--sub);background:var(--card);backdrop-filter:blur(8px);white-space:nowrap}
+.badge b{color:var(--mint);font-weight:500;white-space:nowrap}
+.hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
+.hero-text{text-align:left}
+.eyebrow{font-size:14px;letter-spacing:6px;color:var(--green);margin-bottom:16px;display:flex;align-items:center;gap:12px;white-space:nowrap}
+.eyebrow::before,.eyebrow::after{content:"";height:1px;width:34px;background:linear-gradient(90deg,transparent,var(--green))}
+.eyebrow::after{background:linear-gradient(90deg,var(--green),transparent)}
+h1{font-family:"Noto Serif SC",serif;font-weight:900;line-height:1.18;font-size:clamp(30px,5.5vw,54px)}
+h1 .line1{display:block;background:linear-gradient(120deg,#fff,var(--mint) 40%,var(--lilac) 70%,var(--gold));background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:shine 4s linear infinite}
+@keyframes shine{to{background-position:200% center}}
+h1 .line2{display:block;margin-top:10px;color:var(--ink);font-size:.6em}
+.hero-sub{margin-top:20px;color:var(--sub);font-size:16px;line-height:1.95;max-width:520px}
+.hero-sub .name{color:var(--mint);font-weight:600;white-space:nowrap}
+.hero-actions{margin-top:28px;display:flex;gap:14px;flex-wrap:wrap}
+.btn{border:none;cursor:pointer;font-family:inherit;font-size:15px;padding:13px 26px;border-radius:999px;transition:.25s;white-space:nowrap;position:relative;overflow:hidden}
+.btn-gold{background:linear-gradient(120deg,var(--leaf),var(--mint));color:#062815;font-weight:600;box-shadow:0 8px 24px rgba(63,174,110,.3)}
+.btn-gold::after{content:"";position:absolute;top:0;left:-80%;width:50%;height:100%;background:linear-gradient(120deg,transparent,rgba(255,255,255,.45),transparent);transform:skewX(-20deg);transition:.5s}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 12px 30px rgba(63,174,110,.45)}
+.btn-gold:hover::after{left:130%}
+.btn-ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn-ghost:hover{background:var(--card)}
+
+/* 照片卡片 */
+.photo-card{position:relative;justify-self:center;width:100%;max-width:320px}
+.photo-frame{position:relative;border-radius:28px;padding:10px;background:linear-gradient(160deg,color-mix(in srgb,var(--mint) 35%,transparent),color-mix(in srgb,var(--lilac) 22%,transparent));box-shadow:0 30px 60px rgba(6,24,14,.45)}
+.photo-frame::before{content:"";position:absolute;inset:0;border-radius:28px;padding:1px;background:linear-gradient(140deg,var(--mint),transparent 40%,var(--lilac));-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+.photo-frame img{width:100%;border-radius:20px;display:block;object-fit:cover;aspect-ratio:9/16;transition:transform .5s ease}
+.photo-frame:hover img{transform:scale(1.03)}
+.float-tag{position:absolute;background:var(--card);border:1px solid var(--line);backdrop-filter:blur(10px);border-radius:16px;padding:10px 14px;font-size:13px;box-shadow:0 10px 30px rgba(0,0,0,.35);line-height:1.6;max-width:160px}
+.float-tag.t1{top:-16px;left:-18px;animation:float 4s ease-in-out infinite}
+.float-tag.t2{bottom:24px;right:-18px;animation:float 4.6s ease-in-out infinite .6s}
+.float-tag b{color:var(--mint);white-space:nowrap}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+/* ===== 通用区块 ===== */
+section{padding:50px 0}
+.sec-title{text-align:center;margin-bottom:30px}
+.sec-title h2{font-family:"Noto Serif SC",serif;font-size:clamp(23px,3.5vw,32px);font-weight:700;display:inline-flex;align-items:center;gap:16px;line-height:1.4;flex-wrap:wrap;justify-content:center}
+.sec-title h2::before,.sec-title h2::after{content:"";height:1px;width:36px;background:linear-gradient(90deg,transparent,var(--mint))}
+.sec-title h2::after{background:linear-gradient(90deg,var(--mint),transparent)}
+.sec-title p{color:var(--sub);margin-top:10px;font-size:14px;line-height:1.6}
+
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px 18px;text-align:center;backdrop-filter:blur(10px);transition:.3s}
+.stat:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--mint) 35%,transparent)}
+.stat .num{font-size:29px;font-weight:700;color:var(--mint);font-variant-numeric:tabular-nums;white-space:nowrap}
+.stat .label{margin-top:8px;color:var(--sub);font-size:13px;white-space:nowrap}
+.stat .extra{margin-top:4px;font-size:12px;color:var(--muted);white-space:nowrap}
+
+.count-wrap{display:grid;grid-template-columns:1fr 1fr;gap:22px;max-width:880px;margin:0 auto}
+.count-box{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px 16px}
+.count-box .cb-title{text-align:center;font-family:"Noto Serif SC",serif;color:var(--soft);font-size:15px;margin-bottom:16px;line-height:1.5}
+.count-box .cb-title small{display:block;color:var(--muted);font-size:12px;margin-top:4px;font-family:"Noto Sans SC",sans-serif}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.cd{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border:1px solid var(--line);border-radius:18px;padding:18px 6px;text-align:center}
+.cd .v{font-size:clamp(22px,4vw,32px);font-weight:800;color:var(--mint);font-variant-numeric:tabular-nums}
+.cd .k{margin-top:6px;color:var(--sub);font-size:12px;white-space:nowrap}
+
+/* 照片墙 */
+.gallery-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:22px;max-width:760px;margin:0 auto}
+.g-item{position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.35)}
+.g-item img{width:100%;aspect-ratio:9/12;object-fit:cover;display:block;transition:transform .6s ease}
+.g-item:hover img{transform:scale(1.05)}
+.g-item figcaption{position:absolute;left:0;right:0;bottom:0;padding:16px 18px;background:linear-gradient(180deg,transparent,rgba(6,24,14,.85));font-family:"Noto Serif SC",serif;color:var(--soft);font-size:15px;line-height:1.5}
+
+/* 成人寄语 */
+.adult{position:relative;border:1px solid var(--line);border-radius:30px;padding:38px 28px;background:linear-gradient(160deg,color-mix(in srgb,var(--mint) 12%,transparent),color-mix(in srgb,var(--lilac) 10%,transparent));overflow:hidden}
+.adult::before{content:"18";position:absolute;top:-30px;right:10px;font-family:"Noto Serif SC",serif;font-weight:900;font-size:150px;color:color-mix(in srgb,var(--mint) 8%,transparent);line-height:1}
+.adult-head{text-align:center;margin-bottom:28px;position:relative;z-index:1}
+.adult-head h2{font-family:"Noto Serif SC",serif;font-size:clamp(24px,3.5vw,32px);line-height:1.4}
+.adult-head p{color:var(--sub);margin-top:8px;font-size:14px;line-height:1.7;overflow-wrap:break-word}
+.adult-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative;z-index:1}
+.adult-card{background:rgba(255,255,255,.07);border:1px solid var(--line);border-radius:22px;padding:24px;transition:.3s}
+.adult-card:hover{transform:translateY(-4px)}
+.adult-card .ico{font-size:26px;margin-bottom:10px}
+.adult-card h3{font-family:"Noto Serif SC",serif;color:var(--mint);margin-bottom:10px;font-size:17px;line-height:1.45}
+.adult-card p{color:var(--sub);line-height:1.9;font-size:14.5px}
+
+/* 解锁清单分组 */
+.unlock-group{margin-bottom:30px}
+.group-title{display:flex;align-items:center;gap:12px;margin:6px 0 18px;flex-wrap:wrap}
+.group-title .gi{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:19px;background:color-mix(in srgb,var(--mint) 12%,transparent);border:1px solid var(--line);flex:none}
+.group-title h3{font-family:"Noto Serif SC",serif;font-size:18px;color:var(--soft);line-height:1.4}
+.group-title span{font-size:12.5px;color:var(--muted);white-space:nowrap}
+.unlock-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.unlock{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:24px;transition:.3s;position:relative;overflow:hidden}
+.unlock::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--mint),transparent)}
+.unlock:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--mint) 35%,transparent)}
+.unlock .ico{font-size:26px;margin-bottom:10px}
+.unlock h3{font-family:"Noto Serif SC",serif;color:var(--mint);margin-bottom:10px;font-size:16.5px;line-height:1.45;overflow-wrap:break-word}
+.unlock p{color:var(--sub);line-height:1.85;font-size:13.5px}
+.unlock .tag{display:inline-block;margin-top:10px;font-size:11.5px;color:var(--lime);background:color-mix(in srgb,var(--lime) 12%,transparent);border:1px solid color-mix(in srgb,var(--lime) 25%,transparent);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.unlock-note{max-width:760px;margin:22px auto 0;text-align:center;color:var(--muted);font-size:13px;line-height:1.8}
+
+/* 防骗提醒 */
+.safety{margin-top:30px;border:1px solid var(--line);border-radius:26px;padding:28px 24px;background:color-mix(in srgb,var(--leaf) 8%,transparent)}
+.safety-head{text-align:center;font-family:"Noto Serif SC",serif;color:var(--soft);font-size:18px;margin-bottom:20px;line-height:1.5}
+.safety-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.safety-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.safety-card .si{font-size:20px;margin-bottom:8px}
+.safety-card h4{font-family:"Noto Serif SC",serif;color:var(--mint);font-size:15px;margin-bottom:6px;line-height:1.4}
+.safety-card p{color:var(--sub);font-size:13px;line-height:1.8}
+
+/* 祝福墙 */
+.wishes{display:grid;grid-template-columns:repeat(2,1fr);gap:18px}
+.wish{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px;backdrop-filter:blur(10px);position:relative;overflow:hidden;transition:.3s}
+.wish:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--mint) 30%,transparent)}
+.wish::before{content:"“";position:absolute;top:-10px;right:18px;font-family:"Noto Serif SC",serif;font-size:70px;color:color-mix(in srgb,var(--mint) 15%,transparent)}
+.wish h3{font-family:"Noto Serif SC",serif;color:var(--mint);margin-bottom:10px;font-size:18px;line-height:1.45;overflow-wrap:break-word}
+.wish p{color:var(--sub);line-height:1.9;font-size:15px}
+
+/* 愿望签 */
+.lottery{text-align:center}
+.lottery-paper{max-width:420px;margin:0 auto 22px;min-height:96px;background:linear-gradient(160deg,color-mix(in srgb,var(--lime) 12%,transparent),color-mix(in srgb,var(--mint) 8%,transparent));border:1px dashed var(--line);border-radius:22px;padding:26px 24px;display:flex;align-items:center;justify-content:center}
+.lottery-paper p{font-family:"Noto Serif SC",serif;font-size:17px;line-height:1.9;color:var(--soft);transition:opacity .2s ease}
+
+/* 蛋糕互动 */
+.cake-stage{display:flex;flex-direction:column;align-items:center;gap:26px}
+.cake{position:relative;width:260px;height:230px}
+.plate{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:240px;height:22px;border-radius:50%;background:linear-gradient(180deg,#e2f0e6,#aecdb8)}
+.layer{position:absolute;left:50%;transform:translateX(-50%);border-radius:14px}
+.layer.l3{bottom:18px;width:200px;height:58px;background:linear-gradient(180deg,#7fdca6,#4cb87e)}
+.layer.l2{bottom:70px;width:160px;height:50px;background:linear-gradient(180deg,#e6f5c0,#c2dd8a)}
+.layer.l1{bottom:114px;width:120px;height:44px;background:linear-gradient(180deg,#9be8bf,#5fc78f)}
+.drip{position:absolute;top:0;left:0;right:0;height:14px;background:rgba(255,255,255,.35);border-radius:14px 14px 0 0}
+.candles{position:absolute;bottom:150px;left:50%;transform:translateX(-50%);display:flex;gap:22px}
+.candle{width:10px;height:46px;border-radius:5px;background:repeating-linear-gradient(45deg,#fff 0 6px,var(--green) 6px 12px);position:relative}
+.flame{position:absolute;top:-20px;left:50%;transform:translateX(-50%);width:14px;height:22px;background:radial-gradient(circle at 50% 70%,#fff6c8,#ffb347 60%,#ff7a3d);border-radius:50% 50% 50% 50%/60% 60% 40% 40%;animation:flicker .18s infinite alternate;box-shadow:0 0 18px rgba(255,179,71,.8)}
+@keyframes flicker{from{transform:translateX(-50%) scale(1) rotate(-2deg)}to{transform:translateX(-50%) scale(1.12) rotate(2deg)}}
+.candle.out .flame{display:none}
+.smoke{position:absolute;top:-22px;left:50%;width:6px;height:16px;border-radius:50%;background:rgba(200,200,200,.4);filter:blur(3px);opacity:0}
+.candle.out .smoke{animation:smoke 2s ease-out forwards}
+@keyframes smoke{0%{opacity:.7;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-30px)}}
+.cake-note{color:var(--sub);text-align:center;line-height:1.8;max-width:420px}
+
+/* 名字寓意 */
+.meaning{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:34px 26px}
+.meaning-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:22px 0}
+.meaning-card{text-align:center;background:color-mix(in srgb,var(--mint) 8%,transparent);border:1px solid var(--line);border-radius:22px;padding:24px 16px}
+.meaning-card .char{font-family:"Noto Serif SC",serif;font-size:34px;font-weight:900;color:var(--mint);line-height:1}
+.meaning-card .py{font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:2px}
+.meaning-card p{color:var(--sub);font-size:13.5px;line-height:1.8;margin-top:12px}
+.meaning-summary{text-align:center;color:var(--soft);font-family:"Noto Serif SC",serif;font-size:clamp(15px,2.2vw,18px);line-height:1.9;margin-top:8px}
+.whisper{margin-top:22px;text-align:center;border:1px dashed var(--line);border-radius:20px;padding:20px 18px}
+.whisper p{font-family:"Noto Serif SC",serif;color:var(--mint);font-size:clamp(15px,2.2vw,18px);line-height:1.8;transition:opacity .4s ease;min-height:2.6em}
+.whisper .wh-label{display:block;font-family:"Noto Sans SC",sans-serif;font-size:12px;color:var(--muted);letter-spacing:2px;margin-bottom:8px}
+
+/* 寄语 */
+.message{background:linear-gradient(160deg,color-mix(in srgb,var(--mint) 14%,transparent),color-mix(in srgb,var(--lilac) 10%,transparent));border:1px solid var(--line);border-radius:28px;padding:38px 30px;text-align:center}
+.message p{font-family:"Noto Serif SC",serif;font-size:clamp(17px,2.5vw,22px);line-height:2;color:var(--ink)}
+.message .sign{margin-top:18px;color:var(--mint);font-size:14px;letter-spacing:2px;white-space:nowrap}
+
+/* 页脚版权 */
+footer{padding:34px 20px 90px;text-align:center;color:var(--muted);font-size:13px;line-height:2}
+footer .copy{font-family:"Noto Serif SC",serif;color:var(--sub);font-size:14px;letter-spacing:1px;white-space:nowrap}
+footer .heart{color:var(--green)}
+
+/* 滚动显现（无 JS 时默认可见） */
+.reveal{transition:opacity .7s ease,transform .7s ease}
+body.js-on .reveal{opacity:0;transform:translateY(28px)}
+body.js-on .reveal.show{opacity:1;transform:none}
+
+/* ===== 开场确认框 ===== */
+#entry{position:fixed;inset:0;z-index:100;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:radial-gradient(900px 600px at 50% 30%,color-mix(in srgb,var(--bg1) 90%,transparent),color-mix(in srgb,var(--bg3) 94%,transparent));backdrop-filter:blur(10px);transition:opacity .5s ease}
+#entry.hide{opacity:0;pointer-events:none}
+.entry-card{position:relative;max-width:430px;width:100%;background:linear-gradient(160deg,color-mix(in srgb,var(--bg1) 95%,#000),color-mix(in srgb,var(--bg2) 95%,#000));border:1px solid var(--line);border-radius:30px;padding:42px 30px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.5);animation:pop .6s cubic-bezier(.2,.9,.3,1.2)}
+@keyframes pop{from{opacity:0;transform:scale(.85) translateY(20px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.entry-ring{position:absolute;inset:-30px;border:1px dashed color-mix(in srgb,var(--mint) 25%,transparent);border-radius:50%;animation:spin 18s linear infinite;pointer-events:none}
+@keyframes spin{to{transform:rotate(360deg)}}
+.entry-icon{font-size:46px;margin-bottom:16px;animation:float 3s ease-in-out infinite}
+.entry-card .eyebrow{font-size:12px;letter-spacing:4px;color:var(--green);margin-bottom:12px}
+.entry-card h2{font-family:"Noto Serif SC",serif;font-size:clamp(21px,4.5vw,26px);line-height:1.5;margin-bottom:14px;overflow-wrap:break-word}
+.entry-card h2 .hl{color:var(--mint)}
+.entry-meta{display:inline-flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:24px}
+.entry-meta span{font-size:13px;color:var(--sub);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;white-space:nowrap}
+.entry-meta b{color:var(--mint);font-weight:500;white-space:nowrap}
+.entry-card p{color:var(--sub);font-size:14px;line-height:1.8;margin-bottom:24px}
+.entry-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.entry-btns .btn{padding:12px 22px;font-size:14px}
+.entry-count{margin-top:20px;font-size:13px;color:var(--muted);white-space:nowrap}
+.entry-count b{color:var(--mint);font-variant-numeric:tabular-nums}
+.entry-bar{margin:10px auto 0;height:5px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;max-width:240px}
+.entry-bar i{display:block;height:100%;width:100%;border-radius:99px;background:linear-gradient(90deg,var(--leaf),var(--mint));transition:width 1s linear}
+.entry-spark{position:absolute;pointer-events:none;animation:sparkUp 2.4s ease-out forwards}
+@keyframes sparkUp{
+  0%{opacity:0;transform:translateY(0) scale(.6) rotate(0)}
+  20%{opacity:1}
+  100%{opacity:0;transform:translateY(-70px) scale(1.1) rotate(25deg)}
+}
+
+/* ===== 音乐控件 ===== */
+.music-box{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;
+  background:color-mix(in srgb,var(--bg2) 85%,transparent);border:1px solid var(--line);border-radius:999px;padding:8px 10px;backdrop-filter:blur(12px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.music-box button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:.2s;flex:none}
+.music-box button:hover{background:rgba(155,232,191,.18)}
+.music-box .m-toggle{background:linear-gradient(120deg,var(--leaf),var(--mint));color:#062815;border:none;width:44px;height:44px;font-size:17px}
+.m-info{line-height:1.3;min-width:96px}
+.m-title{font-size:13px;color:var(--ink);white-space:nowrap}
+.m-sub{font-size:11px;color:var(--muted);white-space:nowrap}
+
+/* ===== 回到顶部（左上角） ===== */
+.back-top{position:fixed;left:18px;top:78px;z-index:60;width:46px;height:46px;border-radius:50%;
+  border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 85%,transparent);color:var(--mint);cursor:pointer;
+  display:flex;align-items:center;justify-content:center;font-size:19px;backdrop-filter:blur(12px);
+  box-shadow:0 12px 30px rgba(0,0,0,.35);opacity:0;transform:translateY(16px);pointer-events:none;transition:.3s ease}
+.back-top.show{opacity:1;transform:none;pointer-events:auto}
+.back-top:hover{background:color-mix(in srgb,var(--mint) 18%,transparent);transform:translateY(-3px)}
+
+/* 卡片悬浮光晕 */
+.stat:hover,.adult-card:hover,.wish:hover,.unlock:hover{
+  box-shadow:0 16px 36px color-mix(in srgb,var(--leaf) 18%,transparent),0 4px 14px rgba(0,0,0,.25);
+}
+.stat,.adult-card,.wish,.unlock{transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+
+/* ===== Toast 提醒（底部，不挡正文） ===== */
+#toast-box{position:fixed;left:50%;bottom:84px;transform:translateX(-50%);z-index:80;display:flex;flex-direction:column;align-items:center;gap:10px;pointer-events:none;width:max-content;max-width:90vw}
+.toast{background:color-mix(in srgb,var(--bg2) 92%,transparent);border:1px solid var(--line);color:var(--soft);padding:11px 20px;border-radius:999px;font-size:14px;backdrop-filter:blur(10px);box-shadow:0 10px 26px rgba(0,0,0,.35);opacity:0;transform:translateY(16px);transition:.35s ease;white-space:nowrap}
+.toast.show{opacity:1;transform:translateY(0)}
+
+/* ===== 响应式 ===== */
+@media(max-width:980px){ .unlock-grid{grid-template-columns:repeat(2,1fr)} }
+@media(max-width:820px){
+  .hero-grid{grid-template-columns:1fr;gap:30px}
+  .hero-text{text-align:center}
+  .hero-sub{margin-left:auto;margin-right:auto}
+  .hero-actions{justify-content:center}
+  .adult-grid{grid-template-columns:1fr}
+  .float-tag.t1{left:0}
+  .float-tag.t2{right:0}
+  .nav-links{display:none}
+}
+@media(max-width:720px){
+  .stats{grid-template-columns:repeat(2,1fr)}
+  .wishes{grid-template-columns:1fr}
+  .count-wrap{grid-template-columns:1fr}
+  .safety-grid{grid-template-columns:1fr}
+  .meaning-grid{grid-template-columns:1fr}
+  section{padding:36px 0}
+  header{padding:38px 0 20px}
+  .gallery-grid{gap:14px}
+}
+@media(max-width:520px){
+  .countdown{grid-template-columns:repeat(2,1fr)}
+  .unlock-grid{grid-template-columns:1fr}
+  .nav-inner{padding:11px 16px;gap:10px}
+  .brand span:last-child{font-size:14px}
+  .clock .time{font-size:15px}
+  .clock .date{font-size:11px}
+  .photo-card{max-width:250px}
+  .float-tag{font-size:12px;padding:8px 12px}
+  .adult{padding:28px 18px}
+  .adult::before{font-size:110px}
+  .m-info{display:none}
+  .sec-title h2{font-size:20px}
+  .count-box{padding:16px 12px}
+  .cb-title{font-size:13px}
+  .wish h3{font-size:16px}
+  .unlock h3{font-size:15.5px}
+  .unlock h3,.unlock .tag,.wish h3,.group-title span,.sec-title p,.entry-meta span{white-space:normal}
+  .toast{white-space:normal;text-align:center;max-width:86vw}
+}
+</style>
+</head>
+<body data-theme="green">
+<div class="aurora"></div>
+<div class="orb o1"></div>
+<div class="orb o2"></div>
+<canvas id="bg-canvas"></canvas>
+
+<!-- 开场确认框 -->
+<div id="entry">
+  <div class="entry-card">
+    <div class="entry-ring"></div>
+    <div class="entry-icon">🎁</div>
+    <div class="eyebrow">FROM YOUR BROTHER</div>
+    <h2>你有一份来自<br><span class="hl">哥哥的生日祝福</span></h2>
+    <div class="entry-meta">
+      <span>👧 <b>牟茗莲</b></span>
+      <span>🎂 <b>十八岁成人礼</b></span>
+      <span>📅 公历 <b>2008.12.04</b></span>
+      <span>🌙 农历 <b>冬月初七</b></span>
+    </div>
+    <p>这份页面藏着想对你说的话、成长数字和一首生日歌，要现在打开看看吗？</p>
+    <div class="entry-btns">
+      <button class="btn btn-gold" id="entry-yes">🎁 打开生日祝福</button>
+      <button class="btn btn-ghost" id="entry-no">💌 稍后再看</button>
+    </div>
+    <div class="entry-count"><b id="entry-sec">5</b> 秒后自动进入</div>
+    <div class="entry-bar"><i id="entry-bar-i"></i></div>
+  </div>
+</div>
+
+<!-- 顶部导航 -->
+<nav>
+  <div class="nav-inner">
+    <div class="brand"><span class="dot"></span><span>莲莲 · 十八岁生辰</span></div>
+    <div class="nav-links">
+      <a href="javascript:goTo('gallery')">成长瞬间</a>
+      <a href="javascript:goTo('unlock')">成年清单</a>
+      <a href="javascript:goTo('wishes')">生日祝福</a>
+      <a href="javascript:goTo('meaning')">名字心意</a>
+      <a href="javascript:goTo('cake')">生日蛋糕</a>
+    </div>
+    <div class="nav-right">
+      <button class="theme-btn" id="theme-btn" title="切换主题">🌿</button>
+      <div class="clock">
+        <div class="time" id="clock-time">--:--:--</div>
+        <div class="date" id="clock-date">----年--月--日</div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- Hero -->
+<header class="wrap">
+  <div class="badge-row">
+    <span class="badge">🎂 生日主角 · <b>牟茗莲</b></span>
+    <span class="badge">🎓 <b>十八岁成人礼</b></span>
+    <span class="badge">🐭 戊子鼠年 · <b>奥运宝宝</b></span>
+    <span class="badge">📅 公历 <b>2008.12.04</b></span>
+    <span class="badge">♐ 射手座</span>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-text">
+      <div class="eyebrow">HAPPY 18TH BIRTHDAY</div>
+      <h1>
+        <span class="line1">莲莲，生日快乐</span>
+        <span class="line2">十八岁 · 闪闪发光的大人</span>
+      </h1>
+      <p class="hero-sub">
+        2008 年，你伴着北京奥运的圣火来到这个世界，是当之无愧的<span class="name">奥运宝宝</span>。
+        公历 2008 年 12 月 4 日、农历戊子年冬月初七，一晃十八年，那个被抱在怀里的小女孩，
+        即将长成独立、勇敢、温柔的少女。这是哥哥为你准备的生日页，所有星光与祝福都献给你。
+      </p>
+      <div class="hero-actions">
+        <button class="btn btn-gold" onclick="goTo('cake')">🎂 去吹生日蜡烛</button>
+        <button class="btn btn-ghost" onclick="goTo('gallery')">📸 看看成长瞬间</button>
+      </div>
+    </div>
+
+    <div class="photo-card">
+      <div class="photo-frame">
+        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TdGqbraSsoF79oxT9ptcNJQsnrb" alt="牟茗莲">
+      </div>
+      <div class="float-tag t1">✨ 奥运宝宝<br><b>2008 · 北京</b></div>
+      <div class="float-tag t2">🎀 哥哥的妹妹<br><b>十八岁平安喜乐</b></div>
+    </div>
+  </div>
+</header>
+
+<!-- 照片墙 -->
+<section class="wrap" id="gallery">
+  <div class="sec-title reveal">
+    <h2>成长瞬间</h2>
+    <p>镜头里的闪光时刻</p>
+  </div>
+  <div class="gallery-grid">
+    <figure class="g-item reveal">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TdGqbraSsoF79oxT9ptcNJQsnrb" alt="如花似玉">
+      <figcaption>🌸 十八岁 · 如花似玉</figcaption>
+    </figure>
+    <figure class="g-item reveal">
+      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Cl6Lbc3YEoONLNxHTHEckEfAnhg" alt="军训时光">
+      <figcaption>🎖️ 曾经的军训时光</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- 数据面板 -->
+<section class="wrap">
+  <div class="sec-title reveal">
+    <h2>属于你的成长数字</h2>
+    <p>每一个数字，都是时光写给你的情书</p>
+  </div>
+  <div class="stats">
+    <div class="stat reveal"><div class="num" id="stat-age">--</div><div class="label">当前周岁</div><div class="extra" id="stat-age-extra"></div></div>
+    <div class="stat reveal"><div class="num" id="stat-xusui">--</div><div class="label">虚岁</div><div class="extra">出生即一岁 · 过年长一岁</div></div>
+    <div class="stat reveal"><div class="num" id="stat-days">--</div><div class="label">来到世界的天数</div><div class="extra">日夜皆被爱着</div></div>
+    <div class="stat reveal"><div class="num">18</div><div class="label">即将成年</div><div class="extra">十八岁 · 成人礼</div></div>
+    <div class="stat reveal"><div class="num">2008</div><div class="label">出生年份</div><div class="extra">北京奥运 · 戊子鼠年</div></div>
+    <div class="stat reveal"><div class="num">12.04</div><div class="label">公历生日</div><div class="extra">农历冬月初七</div></div>
+    <div class="stat reveal"><div class="num">♐</div><div class="label">星座 · 生肖</div><div class="extra">射手座 · 灵鼠聪慧</div></div>
+  </div>
+</section>
+
+<!-- 倒计时 -->
+<section class="wrap">
+  <div class="sec-title reveal">
+    <h2>生日倒计时</h2>
+    <p>公历与农历生日，都在向你奔赴而来</p>
+  </div>
+  <div class="count-wrap">
+    <div class="count-box reveal">
+      <div class="cb-title">📅 距离公历生日<small>每年 12 月 4 日 · 射手座</small></div>
+      <div class="countdown">
+        <div class="cd"><div class="v" id="cd-d">--</div><div class="k">天</div></div>
+        <div class="cd"><div class="v" id="cd-h">--</div><div class="k">时</div></div>
+        <div class="cd"><div class="v" id="cd-m">--</div><div class="k">分</div></div>
+        <div class="cd"><div class="v" id="cd-s">--</div><div class="k">秒</div></div>
+      </div>
+    </div>
+    <div class="count-box reveal">
+      <div class="cb-title">🌙 距离农历生日<small>冬月初七 · 奥运宝宝</small></div>
+      <div class="countdown">
+        <div class="cd"><div class="v" id="ld-d">--</div><div class="k">天</div></div>
+        <div class="cd"><div class="v" id="ld-h">--</div><div class="k">时</div></div>
+        <div class="cd"><div class="v" id="ld-m">--</div><div class="k">分</div></div>
+        <div class="cd"><div class="v" id="ld-s">--</div><div class="k">秒</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 成人寄语 -->
+<section class="wrap" id="adult">
+  <div class="adult reveal">
+    <div class="adult-head">
+      <h2>十八岁 · 你好，大人</h2>
+      <p>成年不是告别天真，而是学会自己撑伞，也依然相信美好</p>
+    </div>
+    <div class="adult-grid">
+      <div class="adult-card">
+        <div class="ico">🕊️</div>
+        <h3>独立与担当</h3>
+        <p>愿你有自己的想法和选择，为喜欢的生活努力，也能为自己的决定负责。十八岁起，你是自己人生的主角。</p>
+      </div>
+      <div class="adult-card">
+        <div class="ico">💚</div>
+        <h3>自由与热爱</h3>
+        <p>像射手座一样热烈坦荡，去见世面、去追梦想，去成为独一无二的自己。喜欢的事，就勇敢坚持下去。</p>
+      </div>
+      <div class="adult-card">
+        <div class="ico">🌿</div>
+        <h3>被爱与勇敢</h3>
+        <p>无论长到多少岁，哥哥和家人永远是你的退路和港湾。放心去飞，累了就回头，我们一直都在你身后。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 18岁解锁清单 -->
+<section class="wrap" id="unlock">
+  <div class="sec-title reveal">
+    <h2>十八岁 · 新解锁清单</h2>
+    <p>成年之后，这些事你都可以凭本人身份证自己去办理啦</p>
+  </div>
+
+  <div class="unlock-group reveal">
+    <div class="group-title"><div class="gi">🎓</div><h3>学业 · 成长 · 权利</h3><span>大学期间优先去争取的新机会</span></div>
+    <div class="unlock-grid">
+      <div class="unlock">
+        <div class="ico">📚</div>
+        <h3>报考各类证书</h3>
+        <p>英语四六级、普通话、计算机等级等面向全日制在校大学生报考，主要看学籍、不以满 18 岁为门槛；在校期间早准备早从容。</p>
+        <span class="tag">在校生可报</span>
+      </div>
+      <div class="unlock">
+        <div class="ico">📝</div>
+        <h3>报考教师资格证</h3>
+        <p>教资需年满 18 周岁，并达到相应学历要求（大专及以上可报部分学段）；在校高年级学生可关注当地笔试、面试公告提前准备。</p>
+        <span class="tag">满18 · 限学历</span>
+      </div>
+      <div class="unlock">
+        <div class="ico">🚩</div>
+        <h3>申请入党</h3>
+        <p>年满 18 周岁是入党的最低年龄门槛。在大学里提交入党申请书，经过推优、党课、培养考察和政审，一步一步来。</p>
+        <span class="tag">满18周岁</span>
+      </div>
+      <div class="unlock">
+        <div class="ico">🚗</div>
+        <h3>报考驾照</h3>
+        <p>满 18 周岁可以报名 C1 / C2 小汽车驾驶证，大学寒暑假就适合去学；拿证第一年是实习期，上高速需老司机陪同。</p>
+        <span class="tag">满18周岁</span>
+      </div>
+      <div class="unlock">
+        <div class="ico">🏛️</div>
+        <h3>考公 · 考事业单位</h3>
+        <p>年满 18 周岁是公务员、事业单位报考的基本条件之一；具体岗位还有学历、专业等要求，以当年招考公告为准。</p>
+        <span class="tag">满18 · 看岗位</span>
+      </div>
+      <div class="unlock">
+        <div class="ico">🪖</div>
+        <h3>参军入伍</h3>
+        <p>年满 18 周岁可依法报名应征；大学生入伍有相应优待政策，具体征集范围、条件以当年征兵命令为准。</p>
+        <span class="tag">满18周岁</span>
+      </div>
+      <div class="unlock">
+        <div class="ico">⚖️</div>
+        <h3>完全民事行为能力</h3>
+        <p>年满 18 周岁即为完全民事行为能力人，可以独立办理开户、签约等民事事务，同时也要为自己的行为独立承担责任。</p>
+        <span class="tag">满18法定</span>
+      </div>
+      <div class="unlock">
+        <div class="ico">🗳️</div>
+        <h3>选举权与被选举权</h3>
+        <p>年满 18 周岁、未被剥夺政治权利，即依法享有选举权和被选举权，这是成年公民的重要权利。</p>
+        <span class="tag">满18法定</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="unlock-group reveal">
+    <div class="group-title"><div class="gi">💰</div><h3>金融与支付</h3><span>自己的钱袋子，自己打理</span></div>
+    <div class="unlock-grid">
+      <div class="unlock">
+        <div class="ico">💳</div>
+        <h3>办理一类储蓄卡</h3>
+        <p>年满 18 周岁，带本人身份证到银行网点，即可独立开立全功能一类储蓄卡，存取转账不受二类卡限额。</p>
+        <span class="tag">满18 · 带身份证</span>
+      </div>
+      <div class="unlock">
+        <div class="ico">🏦</div>
+        <h3>开通网银 · 手机银行</h3>
+        <p>办卡时可一并开通网上银行和手机银行，在手机上查余额、转账、缴费、理财；按提示设置好登录与支付密码。</p>
+        <span class="tag">满18可办</span>
+      </div>
+      <div class="unlock">
+        <div class="ico">📱</div>
+        <h3>绑定微信 · 支付宝</h3>
+        <p>把本人储蓄卡绑定到微信、支付宝等支付平台，完成实名认证后即可扫码付款、收红包、缴水电费。</p>
+        <span class="tag">绑定本人卡</span>
+      </div>
+      <div class="unlock">
+        <div class="ico">📈</div>
+        <h3>独立开户理财</h3>
+        <p>成年后可自己开立基金、证券账户，规划生活费与储蓄；理性投资、量入为出，不碰看不懂的高风险产品。</p>
+        <span class="tag">满18 · 理性</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="unlock-group reveal">
+    <div class="group-title"><div class="gi">🪪</div><h3>证件与通信</h3><span>用自己的身份，办自己的事</span></div>
+    <div class="unlock-grid">
+      <div class="unlock">
+        <div class="ico">📞</div>
+        <h3>办理实名手机卡</h3>
+        <p>凭本人身份证到运营商营业厅，可独立办理属于自己的电话卡；卡号、套餐用自己名义登记，不借他人身份开户。</p>
+        <span class="tag">满18 · 实名</span>
+      </div>
+      <div class="unlock">
+        <div class="ico">🔐</div>
+        <h3>平台实名认证</h3>
+        <p>各大 App、社交与电商平台都可用本人身份证完成实名认证，开通属于自己的账号权限；不借用他人身份，也不外借自己的账号。</p>
+        <span class="tag">满18 · 实名</span>
+      </div>
+      <div class="unlock">
+        <div class="ico">✈️</div>
+        <h3>独立出行住宿</h3>
+        <p>凭身份证独自安排行程、入住酒店民宿，不必再由监护人陪同；出行提前和家人报备，注意人身与财物安全。</p>
+        <span class="tag">满18 · 注意安全</span>
+      </div>
+      <div class="unlock">
+        <div class="ico">🛂</div>
+        <h3>办理出入境证件</h3>
+        <p>成年后可独立申办护照、港澳通行证，为将来的旅行、交流和见世面提前做好准备。</p>
+        <span class="tag">满18可办</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="safety reveal">
+    <div class="safety-head">🛡️ 大学生防骗与理财提醒</div>
+    <div class="safety-grid">
+      <div class="safety-card">
+        <div class="si">🚫</div>
+        <h4>远离各类贷款</h4>
+        <p>拒绝校园贷、美容贷、培训贷和非正规网贷；不超前消费、不超前借贷，需要钱先和家里商量。</p>
+      </div>
+      <div class="safety-card">
+        <div class="si">🧧</div>
+        <h4>警惕刷单返利兼职</h4>
+        <p>“点赞赚钱、刷单返利、关注领佣金”都是诈骗套路，先小额返利后大额套牢；正规兼职不收押金、会费、培训费。</p>
+      </div>
+      <div class="safety-card">
+        <div class="si">📞</div>
+        <h4>冒充客服与公检法</h4>
+        <p>自称客服、警察、平台要求“注销贷款账号、转账洗白、下载会议软件”的，一律先挂断，通过官方渠道核实。</p>
+      </div>
+      <div class="safety-card">
+        <div class="si">🔐</div>
+        <h4>守好个人信息</h4>
+        <p>验证码、身份证号、银行卡密码不外泄；银行卡、电话卡、账号密码不借他人使用，发现可疑情况及时告诉家人。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 祝福墙 -->
+<section class="wrap" id="wishes">
+  <div class="sec-title reveal">
+    <h2>哥哥想对你说</h2>
+    <p>一字一句，都是真心</p>
+  </div>
+  <div class="wishes">
+    <div class="wish reveal"><h3>📚 学业顺利，门门不挂科</h3><p>愿你这学期考试稳过、科科不挂，绩点节节高；想考的证书一次拿下，大学四年充实又精彩，活成自己喜欢的样子。</p></div>
+    <div class="wish reveal"><h3>🎈 愿你被世界温柔以待</h3><p>从小到大，你都是哥哥最疼爱的妹妹。愿你往后的日子里，遇到的都是善意，走过的都是坦途，笑容永远像今天这样明亮。</p></div>
+    <div class="wish reveal"><h3>🎓 成年快乐，自在如风</h3><p>恭喜你走进十八岁的大门。愿你保有少女的柔软，也长出大人的坚定；有底气说“不”，也有勇气去争取想要的人生。</p></div>
+    <div class="wish reveal"><h3>🍰 愿你三餐四季都有甜</h3><p>愿你心里有梦，兜里有糖，身边有人牵挂。每一个平凡的日子，都能吃出一点点甜；每一个重要的时刻，都有人陪在身边。</p></div>
+    <div class="wish reveal"><h3>🎁 愿新的一岁收获惊喜</h3><p>十八岁是崭新的起点。愿你生活有欢喜，健康平安，心想事成，所有期待都如约而至，前路满满是惊喜。</p></div>
+    <div class="wish reveal"><h3>💪 愿你勇敢又有力量</h3><p>遇到困难别一个人硬扛，家人和哥哥永远在你身后。愿你既有乘风破浪的勇气，也有停下来歇一歇的从容。</p></div>
+  </div>
+</section>
+
+<!-- 愿望签互动 -->
+<section class="wrap">
+  <div class="sec-title reveal">
+    <h2>抽一张生日愿望签</h2>
+    <p>看看今天的好运对你说什么</p>
+  </div>
+  <div class="lottery reveal">
+    <div class="lottery-paper"><p id="lottery-text">🎋 点下面的按钮，抽一张属于你的生日签吧～</p></div>
+    <button class="btn btn-gold" id="lottery-btn">🎋 抽取愿望签</button>
+  </div>
+</section>
+
+<!-- 蛋糕互动 -->
+<section class="wrap" id="cake">
+  <div class="sec-title reveal">
+    <h2>许下生日愿望</h2>
+    <p>闭上眼睛，吹灭蜡烛，愿望就会实现</p>
+  </div>
+  <div class="cake-stage reveal">
+    <div class="cake" id="cake-elm">
+      <div class="candles">
+        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+        <div class="candle"><div class="flame"></div><div class="smoke"></div></div>
+      </div>
+      <div class="layer l1"><div class="drip"></div></div>
+      <div class="layer l2"><div class="drip"></div></div>
+      <div class="layer l3"><div class="drip"></div></div>
+      <div class="plate"></div>
+    </div>
+    <p class="cake-note" id="cake-note">许好愿望了吗？点击下面的按钮，一口气吹灭蜡烛，开启你的十八岁吧 🎉</p>
+    <button class="btn btn-gold" id="blow-btn">🕯️ 吹灭蜡烛，绽放烟花</button>
+  </div>
+</section>
+
+<!-- 名字寓意 -->
+<section class="wrap" id="meaning">
+  <div class="sec-title reveal">
+    <h2>名字里的心意</h2>
+    <p>“牟茗莲”三个字，藏着家人的祝愿</p>
+  </div>
+  <div class="meaning reveal">
+    <div class="meaning-grid">
+      <div class="meaning-card">
+        <div class="char">牟</div>
+        <div class="py">MÓU</div>
+        <p>家中姓氏，是血脉里的来路，也是无论走多远都牵系着你的牵挂。</p>
+      </div>
+      <div class="meaning-card">
+        <div class="char">茗</div>
+        <div class="py">MÍNG</div>
+        <p>茶之嫩芽，温润而有清香。愿你待人真诚、内心安静，日子过得有滋有味。</p>
+      </div>
+      <div class="meaning-card">
+        <div class="char">莲</div>
+        <div class="py">LIÁN</div>
+        <p>莲花出淤泥而不染，濯清涟而不妖。愿你洁净挺拔、从容自在，亭亭玉立。</p>
+      </div>
+    </div>
+    <div class="meaning-summary">茗香温润，莲影清雅 —— 名字里藏着家人愿你一生温润、高洁、被温柔相待的心意。</div>
+    <div class="whisper">
+      <span class="wh-label">本 期 心 语</span>
+      <p id="whisper-text">愿莲莲新的一岁，眼里有光，心中有梦，脚下有路。</p>
+    </div>
+  </div>
+</section>
+
+<!-- 寄语 -->
+<section class="wrap">
+  <div class="message reveal">
+    <p>“亲爱的莲莲，十八岁生日快乐。<br>谢谢你来到我们身边，做哥哥最可爱的妹妹。<br>愿你健康、平安、自由、勇敢，被爱包围，闪闪发光。”</p>
+    <div class="sign">—— 永远爱你的哥哥</div>
+  </div>
+</section>
+
+<footer>
+  <div class="copy">© 2026 莲莲生日专属纪念册</div>
+  <div>本网站为家人之间的私人祝福，保留所有心意，不作任何商业用途。</div>
+  <div>技术支持：胡* 　联系方式：166****7527（已加密）</div>
+</footer>
+
+<!-- 回到顶部 -->
+<button class="back-top" id="back-top" title="回到顶部">↑</button>
+
+<!-- 音乐控件 -->
+<div class="music-box">
+  <button id="m-prev" title="上一首">⏮</button>
+  <button class="m-toggle" id="m-toggle" title="播放 / 暂停">▶</button>
+  <button id="m-next" title="下一首">⏭</button>
+  <div class="m-info">
+    <div class="m-title" id="m-title">星光八音盒</div>
+    <div class="m-sub" id="m-sub">背景音乐 1/3</div>
+  </div>
+</div>
+
+<!-- Toast 提醒容器 -->
+<div id="toast-box"></div>
+
+<script>
+(function(){
+"use strict";
+function $(id){ return document.getElementById(id); }
+
+try{
+document.body.classList.add('js-on');
+
+/* ============ 主题切换 ============ */
+var THEMES=[
+  {key:'green', icon:'🌿', name:'青竹绿'},
+  {key:'pink',  icon:'🌸', name:'桃粉'},
+  {key:'violet',icon:'🔮', name:'薰紫'},
+  {key:'ocean', icon:'🌊', name:'深海蓝'}
+];
+var themeIdx=0, autoThemeTimer=null;
+function applyTheme(i){
+  themeIdx=(i+THEMES.length)%THEMES.length;
+  document.body.setAttribute('data-theme',THEMES[themeIdx].key);
+  var tb=$('theme-btn'); if(tb) tb.textContent=THEMES[themeIdx].icon;
+}
+function restartAutoTheme(){
+  if(autoThemeTimer) clearInterval(autoThemeTimer);
+  autoThemeTimer=setInterval(function(){
+    applyTheme(themeIdx+1);
+    toast('主题自动切换：'+THEMES[themeIdx].name+' '+THEMES[themeIdx].icon);
+  },30000);
+}
+/* 每次开机默认青竹绿，主题切换仅本次会话生效 */
+applyTheme(themeIdx);
+restartAutoTheme();
+var tbtn=$('theme-btn');
+if(tbtn) tbtn.addEventListener('click',function(){
+  applyTheme(themeIdx+1);
+  toast('已切换主题：'+THEMES[themeIdx].name+' '+THEMES[themeIdx].icon);
+  restartAutoTheme();
+});
+
+/* ============ 基础数据 ============ */
+var BIRTH = new Date(2008, 11, 4, 0, 0, 0);
+var WEEK = ['星期日','星期一','星期二','星期三','星期四','星期五','星期六'];
+
+function beijingNow(){
+  var utc = Date.now() + new Date().getTimezoneOffset()*60000;
+  return new Date(utc + 8*3600000);
+}
+function pad(n){ return String(n).padStart(2,'0'); }
+
+/* ============ Toast ============ */
+function toast(msg){
+  var box=$('toast-box'); if(!box) return;
+  var el=document.createElement('div');
+  el.className='toast'; el.textContent=msg;
+  box.appendChild(el);
+  requestAnimationFrame(function(){ el.classList.add('show'); });
+  setTimeout(function(){ el.classList.remove('show'); setTimeout(function(){ el.remove(); },400); },2600);
+}
+
+/* ============ 平滑跳转 ============ */
+window.goTo=function(id){
+  var el=document.getElementById(id);
+  if(!el){ toast('模块暂时未找到'); return; }
+  var y=el.getBoundingClientRect().top+window.scrollY-72;
+  window.scrollTo({top:y,behavior:'smooth'});
+};
+
+/* ============ 时钟 ============ */
+function tickClock(){
+  var now = beijingNow();
+  var t=$('clock-time'), d=$('clock-date');
+  if(t) t.textContent = pad(now.getHours())+':'+pad(now.getMinutes())+':'+pad(now.getSeconds());
+  if(d) d.textContent = now.getFullYear()+'年'+(now.getMonth()+1)+'月'+now.getDate()+'日 '+WEEK[now.getDay()];
+}
+
+/* ============ 年龄 / 虚岁 / 倒计时 ============ */
+function calcAge(now){
+  var age = now.getFullYear() - BIRTH.getFullYear();
+  var m = now.getMonth() - BIRTH.getMonth();
+  if(m < 0 || (m === 0 && now.getDate() < BIRTH.getDate())) age--;
+  return age;
+}
+function nextBirthday(now){
+  var n = new Date(now.getFullYear(), BIRTH.getMonth(), BIRTH.getDate(), 0,0,0);
+  var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  if(today >= n) n = new Date(now.getFullYear()+1, BIRTH.getMonth(), BIRTH.getDate(), 0,0,0);
+  return n;
+}
+/* 农历冬月初七对应的公历日期表（年, 月0基, 日），可逐年补充 */
+var LUNAR_BIRTHDAYS = [
+  [2026,11,15],[2027,11,4],[2028,11,22]
+];
+function nextLunarBirthday(now){
+  for(var i=0;i<LUNAR_BIRTHDAYS.length;i++){
+    var b=LUNAR_BIRTHDAYS[i], d=new Date(b[0],b[1],b[2],0,0,0);
+    if(d > now) return d;
+  }
+  return new Date(now.getFullYear()+1,11,7,0,0,0);
+}
+function fillCountdown(prefix, diff){
+  if(diff<0) diff=0;
+  var d=Math.floor(diff/86400000); diff-=d*86400000;
+  var h=Math.floor(diff/3600000);  diff-=h*3600000;
+  var m=Math.floor(diff/60000);    diff-=m*60000;
+  var s=Math.floor(diff/1000);
+  var elD=$(prefix+'-d'),elH=$(prefix+'-h'),elM=$(prefix+'-m'),elS=$(prefix+'-s');
+  if(elD) elD.textContent=pad(d); if(elH) elH.textContent=pad(h);
+  if(elM) elM.textContent=pad(m); if(elS) elS.textContent=pad(s);
+}
+function tickStats(){
+  var now = beijingNow();
+  var age = calcAge(now);
+  var xusui = now.getFullYear() - BIRTH.getFullYear() + 1;
+  var ae=$('stat-age'), ae2=$('stat-age-extra'), ad=$('stat-days'), xs=$('stat-xusui');
+  if(ae) ae.textContent = age + ' 岁';
+  if(ae2) ae2.textContent = (age+1 === 18) ? '即将迎来 18 岁成人礼' : '即将迎来 ' + (age+1) + ' 岁';
+  if(xs) xs.textContent = xusui + ' 岁';
+  if(ad) ad.textContent = Math.floor((now - BIRTH)/86400000).toLocaleString();
+
+  fillCountdown('cd', nextBirthday(now) - now);
+  fillCountdown('ld', nextLunarBirthday(now) - now);
+}
+
+/* ============ 背景：星光 + 气球 + 飘落花瓣 ============ */
+var canvas=$('bg-canvas');
+var ctx = canvas ? canvas.getContext('2d') : null;
+var W=0, H=0, stars=[], balloons=[], petals=[];
+function resize(){ if(!canvas) return; W=canvas.width=innerWidth; H=canvas.height=innerHeight; }
+resize(); addEventListener('resize', resize);
+
+function initStars(){
+  stars=[];
+  for(var i=0;i<100;i++){ stars.push({x:Math.random()*W,y:Math.random()*H,r:Math.random()*1.6+.4,a:Math.random()*.8+.2,sp:Math.random()*.3+.05,ph:Math.random()*Math.PI*2}); }
+}
+function initBalloons(){
+  balloons=[];
+  for(var i=0;i<7;i++){ balloons.push({x:Math.random()*W,y:H+Math.random()*H,w:34+Math.random()*22,h:44+Math.random()*26,sp:.3+Math.random()*.5,sway:Math.random()*Math.PI*2,hue:120+Math.random()*50}); }
+}
+function initPetals(){
+  petals=[];
+  for(var i=0;i<22;i++){ petals.push({x:Math.random()*W,y:Math.random()*H,r:6+Math.random()*8,sp:.4+Math.random()*.8,sway:Math.random()*Math.PI*2,rot:Math.random()*Math.PI*2,hue:Math.random()<.5?120+Math.random()*30:270+Math.random()*30}); }
+}
+initStars(); initBalloons(); initPetals();
+
+function drawBalloon(b){
+  ctx.save(); ctx.translate(b.x,b.y); ctx.rotate(Math.sin(b.sway)*0.12);
+  ctx.fillStyle='hsla('+b.hue+',60%,72%,.18)';
+  ctx.beginPath(); ctx.ellipse(0,0,b.w/2,b.h/2,0,0,Math.PI*2); ctx.fill();
+  ctx.strokeStyle='hsla('+b.hue+',60%,82%,.35)';
+  ctx.beginPath(); ctx.moveTo(0,b.h/2); ctx.lineTo(0,b.h/2+18); ctx.stroke();
+  ctx.restore();
+}
+function drawPetal(p){
+  ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+  ctx.fillStyle='hsla('+p.hue+',60%,78%,.35)';
+  ctx.beginPath(); ctx.ellipse(0,0,p.r,p.r*.55,0,0,Math.PI*2); ctx.fill();
+  ctx.restore();
+}
+function loopBg(){
+  if(!ctx) return;
+  ctx.clearRect(0,0,W,H);
+  stars.forEach(function(s){
+    s.ph+=.02;
+    var a=s.a*(0.6+0.4*Math.sin(s.ph));
+    ctx.beginPath(); ctx.arc(s.x,s.y,s.r,0,Math.PI*2);
+    ctx.fillStyle='rgba(155,232,191,'+a+')'; ctx.fill();
+    s.y-=s.sp; if(s.y<-4){ s.y=H+4; s.x=Math.random()*W; }
+  });
+  balloons.forEach(function(b){
+    b.y-=b.sp; b.sway+=.02; b.x+=Math.sin(b.sway)*.4;
+    if(b.y<-b.h){ b.y=H+b.h; b.x=Math.random()*W; }
+    drawBalloon(b);
+  });
+  petals.forEach(function(p){
+    p.y+=p.sp; p.sway+=.02; p.x+=Math.sin(p.sway)*.6; p.rot+=.02;
+    if(p.y>H+20){ p.y=-20; p.x=Math.random()*W; }
+    drawPetal(p);
+  });
+  requestAnimationFrame(loopBg);
+}
+loopBg();
+
+/* ============ 烟花 ============ */
+var fireworks=[];
+function launchFirework(x,y){
+  var colors=['#9be8bf','#63d692','#e6f5c0','#c9aef0','#ffffff'];
+  var color=colors[Math.floor(Math.random()*colors.length)];
+  for(var i=0;i<60;i++){
+    var ang=Math.random()*Math.PI*2, sp=Math.random()*5+1.5;
+    fireworks.push({x:x,y:y,vx:Math.cos(ang)*sp,vy:Math.sin(ang)*sp,life:1,color:color});
+  }
+}
+function loopFirework(){
+  if(!ctx) return;
+  ctx.globalCompositeOperation='lighter';
+  fireworks.forEach(function(p){
+    p.x+=p.vx; p.y+=p.vy; p.vy+=.04; p.life-=.015;
+    ctx.beginPath(); ctx.arc(p.x,p.y,2.2,0,Math.PI*2);
+    ctx.fillStyle=p.color; ctx.globalAlpha=Math.max(p.life,0); ctx.fill();
+  });
+  ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+  fireworks=fireworks.filter(function(p){ return p.life>0; });
+  requestAnimationFrame(loopFirework);
+}
+loopFirework();
+
+/* ============ 背景音乐 ============ */
+var TRACKS=[
+  {name:'星光八音盒',wave:'sine',tempo:.42,vol:.16,
+    notes:[[72,1],[76,1],[79,1],[84,2],[79,1],[76,1],[74,1],[77,1],[81,1],[86,2],[81,1],[77,1],[76,1],[79,1],[83,1],[88,2],[83,1],[79,1],[72,1],[76,1],[79,1],[84,2],[0,2]]},
+  {name:'春日微风',wave:'triangle',tempo:.3,vol:.14,
+    notes:[[76,.5],[79,.5],[81,.5],[84,.5],[81,.5],[79,.5],[76,.5],[74,.5],[72,.5],[74,.5],[76,.5],[79,.5],[76,.5],[74,.5],[72,1],[0,1],[74,.5],[77,.5],[81,.5],[84,.5],[81,.5],[77,.5],[74,.5],[72,.5],[74,.5],[76,.5],[77,.5],[79,.5],[77,.5],[76,.5],[74,1],[0,1]]},
+  {name:'月光森林',wave:'sine',tempo:.5,vol:.13,
+    notes:[[60,.75],[64,.75],[67,.75],[72,.75],[76,.75],[72,.75],[67,.75],[64,.75],[62,.75],[65,.75],[69,.75],[74,.75],[69,.75],[65,.75],[62,.75],[59,.75],[60,.75],[64,.75],[67,.75],[72,.75],[79,.75],[72,.75],[67,.75],[64,.75],[55,1],[0,1]]}
+];
+var audioCtx=null, musicTimer=null, currentTrack=0, playing=false, noteIdx=0, nextTime=0;
+
+function midi(n){ return 440*Math.pow(2,(n-69)/12); }
+function ensureCtx(){
+  if(!audioCtx){ var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return false; audioCtx=new AC(); }
+  if(audioCtx.state==='suspended') audioCtx.resume();
+  return true;
+}
+function playNote(n,time,dur,wave,vol){
+  if(!n||!audioCtx) return;
+  var o=audioCtx.createOscillator(), g=audioCtx.createGain();
+  o.type=wave; o.frequency.value=midi(n);
+  o.connect(g); g.connect(audioCtx.destination);
+  g.gain.setValueAtTime(0,time);
+  g.gain.linearRampToValueAtTime(vol,time+.03);
+  g.gain.exponentialRampToValueAtTime(.0001,time+dur);
+  o.start(time); o.stop(time+dur+.05);
+  var o2=audioCtx.createOscillator(), g2=audioCtx.createGain();
+  o2.type='sine'; o2.frequency.value=midi(n+12);
+  o2.connect(g2); g2.connect(audioCtx.destination);
+  g2.gain.setValueAtTime(0,time);
+  g2.gain.linearRampToValueAtTime(vol*.35,time+.03);
+  g2.gain.exponentialRampToValueAtTime(.0001,time+dur*.9);
+  o2.start(time); o2.stop(time+dur+.05);
+}
+function scheduler(){
+  var tr=TRACKS[currentTrack], ahead=audioCtx.currentTime+.6;
+  while(nextTime<ahead){
+    var item=tr.notes[noteIdx], n=item[0], beat=item[1];
+    var dur=beat*tr.tempo;
+    playNote(n,nextTime,dur,tr.wave,tr.vol);
+    nextTime+=dur;
+    noteIdx=(noteIdx+1)%tr.notes.length;
+  }
+}
+function updateMusicUI(){
+  var t=$('m-toggle'), ti=$('m-title'), sb=$('m-sub');
+  if(t) t.textContent=playing?'⏸':'▶';
+  if(ti) ti.textContent=TRACKS[currentTrack].name;
+  if(sb) sb.textContent='背景音乐 '+(currentTrack+1)+'/'+TRACKS.length;
+}
+function startMusic(){
+  if(!ensureCtx()) return;
+  if(playing) return;
+  playing=true; noteIdx=0; nextTime=audioCtx.currentTime+.1;
+  musicTimer=setInterval(scheduler,180);
+  updateMusicUI();
+}
+function pauseMusic(){
+  playing=false; if(musicTimer) clearInterval(musicTimer);
+  if(audioCtx) audioCtx.suspend();
+  updateMusicUI();
+}
+function loadTrack(i){
+  currentTrack=(i+TRACKS.length)%TRACKS.length;
+  noteIdx=0;
+  if(audioCtx) nextTime=audioCtx.currentTime+.1;
+  updateMusicUI();
+  toast('已切换到《'+TRACKS[currentTrack].name+'》🎵');
+  if(playing&&audioCtx&&audioCtx.state==='suspended') audioCtx.resume();
+}
+var mt=$('m-toggle');
+if(mt) mt.addEventListener('click',function(){
+  if(playing){ pauseMusic(); toast('音乐已暂停 ⏸'); }
+  else{ startMusic(); toast('音乐播放中 ▶'); }
+});
+var mp=$('m-prev'); if(mp) mp.addEventListener('click',function(){ loadTrack(currentTrack-1); });
+var mn=$('m-next'); if(mn) mn.addEventListener('click',function(){ loadTrack(currentTrack+1); });
+document.addEventListener('click',function(){
+  if(playing&&audioCtx&&audioCtx.state==='suspended') audioCtx.resume();
+});
+
+/* ============ 愿望签 ============ */
+var LOTTERY=[
+  '🌟 签文：所求皆如愿，所行化坦途，十八岁一路开花。',
+  '📚 签文：科科不挂科，绩点节节高，想去的地方都能到达。',
+  '💚 签文：平安喜乐常相伴，身边永远有疼爱你的人。',
+  '🎈 签文：勇敢去尝试，去遇见，去成为更闪亮的自己。',
+  '🍰 签文：日子有甜有暖，笑口常开，烦恼绕道走。',
+  '✨ 签文：新的一岁，健康、自由、被爱包围，万事顺意。'
+];
+var lb=$('lottery-btn');
+if(lb) lb.addEventListener('click',function(){
+  var t=LOTTERY[Math.floor(Math.random()*LOTTERY.length)];
+  var paper=$('lottery-text');
+  if(!paper) return;
+  paper.style.opacity=0;
+  setTimeout(function(){ paper.textContent=t; paper.style.opacity=1; },200);
+  toast('愿望签已抽出 🎋');
+});
+
+/* ============ 开场确认框（5 秒自动进入） ============ */
+var entered=false;
+function enter(withMusic){
+  if(entered) return; entered=true;
+  var e=$('entry'); if(e) e.classList.add('hide');
+  if(withMusic) startMusic();
+  toast('欢迎来到茗莲的十八岁生日会 🎂');
+}
+function entrySparks(){
+  var card=document.querySelector('.entry-card'); if(!card) return;
+  var glyphs=['✨','🎆','💚','🎂','⭐'];
+  for(var i=0;i<14;i++){
+    var s=document.createElement('span');
+    s.className='entry-spark';
+    s.textContent=glyphs[Math.floor(Math.random()*glyphs.length)];
+    s.style.left=(20+Math.random()*60)+'%';
+    s.style.bottom=(10+Math.random()*20)+'%';
+    s.style.animationDelay=(Math.random()*.3)+'s';
+    s.style.fontSize=(13+Math.random()*10)+'px';
+    card.appendChild(s);
+    (function(el){ setTimeout(function(){ el.remove(); },2600); })(s);
+  }
+}
+var ey=$('entry-yes'); if(ey) ey.addEventListener('click',function(){ enter(true); });
+var en=$('entry-no');  if(en) en.addEventListener('click',function(){
+  clearInterval(secTimer);
+  entrySparks();
+  if(typeof launchFirework==='function'){
+    launchFirework(W*0.3, H*0.3); launchFirework(W*0.7, H*0.3);
+  }
+  toast('好呀，等你想回来了，再点「打开生日祝福」～🎁');
+});
+
+var sec=5;
+var secTimer=setInterval(function(){
+  sec--;
+  var es=$('entry-sec'), bi=$('entry-bar-i');
+  if(es) es.textContent=Math.max(sec,0);
+  if(bi) bi.style.width=Math.max(sec/5,0)*100+'%';
+  if(sec<=0){ clearInterval(secTimer); enter(true); }
+},1000);
+
+/* ============ 回到顶部 ============ */
+var bt=$('back-top');
+function onScroll(){
+  if(!bt) return;
+  if(window.scrollY>320) bt.classList.add('show'); else bt.classList.remove('show');
+}
+addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+if(bt) bt.addEventListener('click',function(){
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ============ 吹蜡烛互动 ============ */
+var blown=false;
+var bb=$('blow-btn');
+if(bb) bb.addEventListener('click',function(){
+  if(blown) return; blown=true;
+  var candles=document.querySelectorAll('.candle');
+  candles.forEach(function(c,i){ setTimeout(function(){ c.classList.add('out'); }, i*180); });
+  var note=$('cake-note'); if(note) note.textContent='愿望已经藏进风里啦，十八岁生日快乐，茗莲！🎂🎉';
+  if(bb) bb.textContent='✨ 愿望已许下';
+  toast('愿望已许下，十八岁快乐！🎂');
+  var shots=0;
+  var iv=setInterval(function(){
+    launchFirework(W*(0.2+Math.random()*0.6), H*(0.2+Math.random()*0.35));
+    if(++shots>=6) clearInterval(iv);
+  },350);
+});
+
+/* ============ 滚动显现 ============ */
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting) e.target.classList.add('show'); });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal').forEach(function(el){ io.observe(el); });
+}else{
+  document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('show'); });
+}
+
+/* ============ 心语轮播 ============ */
+var WHISPERS=[
+  '愿莲莲新的一岁，眼里有光，心中有梦，脚下有路。',
+  '愿你被世界温柔以待，笑容永远像今天这样明亮。',
+  '愿学业稳步向前，科科顺利，想去的地方都能到达。',
+  '愿你有乘风破浪的勇气，也有停下来歇一歇的从容。',
+  '愿三餐四季有甜有暖，身边常有疼爱你的人。',
+  '十八岁的莲莲，继续做闪闪发光的自己就好。'
+];
+var wp=0, wh=$('whisper-text');
+if(wh){
+  setInterval(function(){
+    wh.style.opacity=0;
+    setTimeout(function(){
+      wp=(wp+1)%WHISPERS.length;
+      wh.textContent=WHISPERS[wp];
+      wh.style.opacity=1;
+    },400);
+  },6000);
+}
+
+/* ============ 启动 ============ */
+tickClock(); tickStats();
+setInterval(tickClock,1000);
+setInterval(tickStats,1000);
+updateMusicUI();
+
+}catch(err){
+  console.error('页面脚本异常：',err);
+  document.body.classList.remove('js-on');
+}
+})();
+</script>
+</body>
+</html>
