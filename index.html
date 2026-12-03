@@ -62,6 +62,8 @@ body{
   color:var(--ink); background:var(--bg3); overflow-x:hidden; min-height:100vh;
 }
 #bg-canvas{position:fixed;inset:0;z-index:0;pointer-events:none}
+/* 烟花单独一层，浮在正文之上，才看得见 */
+#fw-canvas{position:fixed;inset:0;z-index:30;pointer-events:none}
 .aurora{position:fixed;inset:0;z-index:-1;
   background:
     radial-gradient(1200px 800px at 12% 8%, color-mix(in srgb,var(--leaf) 36%,transparent), transparent 60%),
@@ -255,12 +257,13 @@ section{padding:50px 0}
 .lottery-paper p{font-family:"Noto Serif SC",serif;font-size:17px;line-height:1.9;color:var(--soft);transition:opacity .2s ease}
 
 /* 蛋糕互动 */
-.cake-stage{display:flex;flex-direction:column;align-items:center;gap:26px}
+.cake-stage{display:flex;flex-direction:column;align-items:center;gap:26px;padding-bottom:8px}
 .cake{position:relative;width:280px;height:250px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.35))}
 .cake-glow{position:absolute;left:50%;bottom:60px;transform:translateX(-50%);width:300px;height:200px;
   background:radial-gradient(closest-side,rgba(255,190,110,.22),rgba(155,232,191,.10) 55%,transparent);
   filter:blur(10px);animation:cakeGlow 4s ease-in-out infinite}
 @keyframes cakeGlow{0%,100%{opacity:.75}50%{opacity:1}}
+.cake.wished .cake-glow{background:radial-gradient(closest-side,rgba(155,232,191,.34),rgba(190,240,205,.14) 55%,transparent);transition:background .6s}
 .plate{position:absolute;bottom:0;left:50%;transform:translateX(-50%);width:262px;height:22px;border-radius:50%;
   background:linear-gradient(180deg,#eefaf2,#9fc4ae);box-shadow:0 14px 24px rgba(0,0,0,.28),inset 0 -3px 6px rgba(0,0,0,.12)}
 .layer{position:absolute;left:50%;transform:translateX(-50%);border-radius:16px;overflow:hidden;
@@ -273,7 +276,12 @@ section{padding:50px 0}
 .layer.l1{bottom:122px;width:130px;height:48px;background:linear-gradient(180deg,#b6f0cf,#57bd86)}
 .sprinkle{position:absolute;border-radius:2px;opacity:.85}
 .candles{position:absolute;bottom:164px;left:50%;transform:translateX(-50%);display:flex;gap:24px}
-.candle{position:relative;width:9px;height:44px;border-radius:5px 5px 3px 3px;
+/* 吹气时掠过的一阵白气 */
+.candles.blow::before{content:"";position:absolute;top:-18px;left:-90px;width:200px;height:44px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,255,255,.55),rgba(230,245,235,.12) 60%,transparent 78%);
+  opacity:0;filter:blur(4px);pointer-events:none;animation:windSweep .75s ease-out forwards}
+@keyframes windSweep{0%{opacity:.85;transform:translateX(0) scaleX(.6)}60%{opacity:.5}100%{opacity:0;transform:translateX(120px) scaleX(1.5)}}
+.candle{position:relative;width:9px;height:44px;border-radius:5px 5px 3px 3px;transition:height .55s ease,filter .5s ease;
   background:linear-gradient(180deg,#fffdf7,#ffeef2 60%,#ffd8e2);
   box-shadow:inset -2px 0 3px rgba(0,0,0,.10),inset 2px 0 3px rgba(255,255,255,.7),0 4px 10px rgba(0,0,0,.28)}
 .candle::before{content:"";position:absolute;inset:0;border-radius:inherit;opacity:.55;
@@ -286,13 +294,21 @@ section{padding:50px 0}
 .flame .core{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);width:6px;height:11px;opacity:.92;
   background:#fffdf2;border-radius:50% 50% 42% 42%/62% 62% 38% 38%;filter:blur(.6px)}
 @keyframes flicker{from{transform:translateX(-50%) scaleY(1) rotate(-2.5deg)}to{transform:translateX(-50%) scaleY(.9) scaleX(1.07) rotate(2.5deg)}}
-.candle.out .flame{animation:flameOut .5s ease forwards}
+.flame::after{content:"";position:absolute;left:50%;top:52%;transform:translate(-50%,-50%);width:46px;height:46px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(255,196,110,.55),rgba(255,160,70,.18) 55%,transparent 72%);
+  filter:blur(3px);pointer-events:none;animation:flameHalo 1.4s ease-in-out infinite alternate}
+@keyframes flameHalo{from{opacity:.65;transform:translate(-50%,-50%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+.candle.out .flame{animation:flameOut .55s cubic-bezier(.4,0,.7,1) forwards}
+.candle.out .flame::after{opacity:0;transition:opacity .3s}
+.candles.all-out .candle{filter:brightness(.92)}
+.candles.all-out + .layer,.cake.wished .cake-glow{animation-duration:6s}
 @keyframes flameOut{
   0%{opacity:1}
   45%{opacity:.55;transform:translateX(-50%) scale(.65) translateY(-5px) rotate(8deg)}
   100%{opacity:0;transform:translateX(-50%) scale(.12) translateY(-14px) rotate(14deg)}
 }
-.candle.out .wick{background:#1c130c}
+.candle.out{height:36px}
+.candle.out .wick{background:#1c130c;box-shadow:0 0 0 1px rgba(0,0,0,.2)}
 .candle.out::after{content:"";position:absolute;left:50%;top:-3px;width:7px;height:7px;border-radius:50%;
   background:radial-gradient(#ffe3a8,#ff7a3d 65%,transparent 72%);opacity:0;
   animation:ember 1.8s ease-out forwards}
@@ -576,13 +592,24 @@ body.js-on .reveal.show{opacity:1;transform:none}
 .music-box button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.14);
   background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:.2s;flex:none}
 .music-box button:hover{background:rgba(155,232,191,.22)}
-.music-box .m-toggle{background:linear-gradient(120deg,color-mix(in srgb,var(--leaf) 82%,transparent),color-mix(in srgb,var(--mint) 88%,transparent));
-  color:#062815;border:none;width:40px;height:40px;font-size:16px;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.music-box .m-toggle{position:relative;background:linear-gradient(120deg,color-mix(in srgb,var(--leaf) 82%,transparent),color-mix(in srgb,var(--mint) 88%,transparent));
+  color:#062815;border:none;width:40px;height:40px;font-size:16px;box-shadow:0 6px 16px rgba(0,0,0,.22);transition:transform .18s,box-shadow .3s}
+.music-box .m-toggle:hover{transform:scale(1.06)}
+.music-box .m-toggle:active{transform:scale(.94)}
+.music-box .m-toggle::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--mint) 60%,transparent);
+  opacity:0;transform:scale(.85);pointer-events:none;animation:mtRing 2.4s ease-out infinite}
+body.music-on .music-box .m-toggle::after{opacity:.6}
+@keyframes mtRing{0%{opacity:.55;transform:scale(.82)}75%{opacity:0;transform:scale(1.6)}100%{opacity:0;transform:scale(1.6)}
+}
 .m-info{display:none}
 /* 常显歌名小条（毛玻璃、极轻） */
-.m-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 11px;border-radius:999px;
-  background:rgba(10,30,20,.18);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(6px);
-  font-size:11.5px;color:color-mix(in srgb,var(--ink) 88%,transparent);letter-spacing:.3px;line-height:1.4}
+.m-chip{position:relative;display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:5px 12px;border-radius:999px;overflow:hidden;
+  background:rgba(10,30,20,.22);border:1px solid rgba(255,255,255,.12);backdrop-filter:blur(8px);
+  font-size:11.5px;color:color-mix(in srgb,var(--ink) 88%,transparent);letter-spacing:.3px;line-height:1.4;transition:border-color .3s,background .3s}
+.m-chip .mc-bar{position:absolute;left:0;bottom:0;height:2px;width:0;border-radius:2px;
+  background:linear-gradient(90deg,color-mix(in srgb,var(--leaf) 90%,transparent),var(--mint));transition:width .35s linear}
+.m-chip.paused .mc-bar{opacity:.35}
+body.music-on .m-chip{border-color:color-mix(in srgb,var(--mint) 38%,transparent);background:rgba(10,30,20,.30)}
 .m-chip .mc-note{color:var(--mint);font-size:12px;animation:mcBeat 1.6s ease-in-out infinite}
 @keyframes mcBeat{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.05)}}
 .m-chip.paused .mc-note{animation:none;opacity:.5}
@@ -590,9 +617,13 @@ body.js-on .reveal.show{opacity:1;transform:none}
 .m-chip .mc-idx{color:var(--muted);font-size:10.5px}
 .m-title{font-size:13px;color:var(--ink);white-space:nowrap;max-width:132px;overflow:hidden;text-overflow:ellipsis}
 .m-sub{font-size:11px;color:var(--muted);white-space:nowrap}
-.music-wrap{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.music-wrap{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px;
+  pointer-events:none}
+.music-wrap .music-box,.music-wrap .m-chip{pointer-events:auto}
+.music-wrap #playlist.show{pointer-events:auto}
 .music-wrap .music-box{position:static;right:auto;bottom:auto}
 #m-list{font-size:16px}
+#m-list:hover{background:color-mix(in srgb,var(--mint) 22%,transparent)}
 /* 歌单面板 */
 .playlist{width:246px;background:color-mix(in srgb,var(--bg1) 92%,transparent);border:1px solid var(--line);border-radius:20px;
   padding:14px 12px 10px;backdrop-filter:blur(14px);box-shadow:0 20px 48px rgba(0,0,0,.45);
@@ -692,6 +723,10 @@ body.js-on .reveal.show{opacity:1;transform:none}
   .clock .date{font-size:11px}
   .photo-card{max-width:250px}
   .float-tag{font-size:12px;padding:8px 12px}
+  /* 手机端：蛋糕区下方留出悬浮播放器的高度，按钮不会被压住 */
+  #cake{padding-bottom:132px}
+  .cake-stage{gap:20px}
+  .cake{width:250px;height:224px}
   .adult{padding:28px 18px}
   .adult::before{font-size:110px}
   .m-info{display:none}
@@ -716,6 +751,7 @@ body.js-on .reveal.show{opacity:1;transform:none}
 <div class="orb o1"></div>
 <div class="orb o2"></div>
 <canvas id="bg-canvas"></canvas>
+<canvas id="fw-canvas"></canvas>
 <div class="scroll-bar" id="scroll-bar"><div class="sb-line"><i id="scroll-bar-i"></i></div><div class="sb-bear" id="sb-bear"></div></div>
 
 <!-- 侧边花瓣进度 -->
@@ -1166,6 +1202,7 @@ body.js-on .reveal.show{opacity:1;transform:none}
                controlslist="nodownload" disablepictureinpicture
                poster="video_poster.jpg">
           <source src="llsr.mp4" type="video/mp4">
+          <source src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Az2obp0zVoum90xDKhjcIEienLc" type="video/mp4">
         </video>
         <button class="film-cover" id="film-cover" type="button" aria-label="播放十二月祝福影像">
           <span class="film-play">▶</span>
@@ -1250,6 +1287,7 @@ body.js-on .reveal.show{opacity:1;transform:none}
     <span class="mc-note">♪</span>
     <span class="mc-name" id="m-title">生日快乐（库库小队）</span>
     <span class="mc-idx" id="m-sub">1/4</span>
+    <i class="mc-bar" id="mc-bar"></i>
   </div>
   <div class="music-box">
     <button id="m-list" title="查看歌单" aria-label="查看歌单">☰</button>
@@ -1401,8 +1439,14 @@ function tickStats(){
 /* ============ 背景：星光 + 气球 + 飘落花瓣 ============ */
 var canvas=$('bg-canvas');
 var ctx = canvas ? canvas.getContext('2d') : null;
+var fwCanvas=$('fw-canvas');
+var fwctx = fwCanvas ? fwCanvas.getContext('2d') : ctx;
 var W=0, H=0, stars=[], balloons=[], petals=[];
-function resize(){ if(!canvas) return; W=canvas.width=innerWidth; H=canvas.height=innerHeight; }
+function resize(){
+  W=innerWidth; H=innerHeight;
+  if(canvas){ canvas.width=W; canvas.height=H; }
+  if(fwCanvas){ fwCanvas.width=W; fwCanvas.height=H; }
+}
 resize(); addEventListener('resize', resize);
 
 function initStars(){
@@ -1472,22 +1516,25 @@ function launchFirework(x,y,count){
   }
 }
 function loopFirework(){
-  if(!ctx) return;
+  var g=fwctx||ctx;
+  if(!g){ return; }
+  /* 独立烟花层每帧重绘，避免残影糊屏 */
+  if(fwctx){ g.clearRect(0,0,W,H); }
   if(fireworks.length){
-    ctx.globalCompositeOperation='lighter';
-    ctx.lineCap='round';
+    g.globalCompositeOperation='lighter';
+    g.lineCap='round';
     for(var i=0;i<fireworks.length;i++){
       var p=fireworks[i];
       p.px=p.x; p.py=p.y;
       p.x+=p.vx; p.y+=p.vy; p.vy+=.055; p.vx*=.985; p.vy*=.985; p.life-=p.decay;
       var a=Math.max(p.life,0);
-      ctx.globalAlpha=a;
-      ctx.strokeStyle=p.color; ctx.lineWidth=p.r;
-      ctx.beginPath(); ctx.moveTo(p.px,p.py); ctx.lineTo(p.x,p.y); ctx.stroke();
-      ctx.globalAlpha=a*.9;
-      ctx.beginPath(); ctx.arc(p.x,p.y,p.r*.9,0,Math.PI*2); ctx.fillStyle=p.color; ctx.fill();
+      g.globalAlpha=a;
+      g.strokeStyle=p.color; g.lineWidth=p.r;
+      g.beginPath(); g.moveTo(p.px,p.py); g.lineTo(p.x,p.y); g.stroke();
+      g.globalAlpha=a*.9;
+      g.beginPath(); g.arc(p.x,p.y,p.r*.9,0,Math.PI*2); g.fillStyle=p.color; g.fill();
     }
-    ctx.globalAlpha=1; ctx.globalCompositeOperation='source-over';
+    g.globalAlpha=1; g.globalCompositeOperation='source-over';
     fireworks=fireworks.filter(function(q){ return q.life>0; });
   }
   requestAnimationFrame(loopFirework);
@@ -1496,7 +1543,8 @@ loopFirework();
 
 /* ============ 背景音乐（歌单：真人声歌 + 现场合成） ============ */
 var TRACKS=[
-  {name:'生日快乐（库库小队）',kind:'file',src:'happy_birthday.mp3'},
+  {name:'生日快乐（库库小队）',kind:'file',src:'happy_birthday.mp3',
+   srcs:['happy_birthday.mp3','https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/SMIKbDXQEoRR66xa7B8c8nAvnwe']},
   {name:'星光八音盒',kind:'synth',wave:'sine',tempo:.42,vol:.16,
     notes:[[72,1],[76,1],[79,1],[84,2],[79,1],[76,1],[74,1],[77,1],[81,1],[86,2],[81,1],[77,1],[76,1],[79,1],[83,1],[88,2],[83,1],[79,1],[72,1],[76,1],[79,1],[84,2],[0,2]]},
   {name:'春日微风',kind:'synth',wave:'triangle',tempo:.3,vol:.14,
@@ -1547,7 +1595,19 @@ function ensureFile(){
   if(!fileEl){
     fileEl=new Audio();
     fileEl.loop=true; fileEl.preload='auto'; fileEl.setAttribute('playsinline','');
-    fileEl.src=tr.src; fileEl.volume=.85;
+    fileEl.volume=.85;
+    var list=(tr&&tr.srcs&&tr.srcs.length)?tr.srcs.slice():[tr.src];
+    fileEl.__srcList=list; fileEl.__srcIdx=0;
+    fileEl.src=list[0];
+    /* 外部地址不通时，自动换成本地文件，播放不中断 */
+    fileEl.addEventListener('error',function(){
+      if(fileEl.__srcIdx<fileEl.__srcList.length-1){
+        fileEl.__srcIdx++;
+        fileEl.src=fileEl.__srcList[fileEl.__srcIdx];
+        try{ fileEl.load(); }catch(e){}
+        if(playing){ var pr=fileEl.play(); if(pr&&pr.catch) pr.catch(function(){}); }
+      }
+    });
   }
   return fileEl;
 }
@@ -1575,6 +1635,8 @@ function updateMusicUI(){
   if(ti) ti.textContent=tr?tr.name:'';
   if(sb) sb.textContent=(currentTrack+1)+'/'+TRACKS.length;
   var chip=$('m-chip'); if(chip){ if(playing) chip.classList.remove('paused'); else chip.classList.add('paused'); }
+  document.body.classList.toggle('music-on',!!playing);
+  if(!playing){ var b0=$('mc-bar'); if(b0) b0.style.width='0%'; }
   renderPlaylist();
 }
 function renderPlaylist(){
@@ -1615,6 +1677,18 @@ function loadTrack(i,quiet){
   if(!quiet) toast('已切换到《'+TRACKS[currentTrack].name+'》🎵');
 }
 
+/* 歌名条底部细进度：真人歌按时间走，合成曲按节拍循环填满 */
+function updateBar(){
+  var b=$('mc-bar'); if(!b) return;
+  var tr=TRACKS[currentTrack];
+  if(tr&&tr.kind==='file'&&fileEl&&fileEl.duration&&isFinite(fileEl.duration)){
+    b.style.width=(Math.min(1,fileEl.currentTime/fileEl.duration)*100)+'%';
+  }else if(tr&&tr.kind==='synth'&&tr.notes&&tr.notes.length){
+    b.style.width=((noteIdx%tr.notes.length)/tr.notes.length*100)+'%';
+  }
+}
+setInterval(function(){ if(playing) updateBar(); },900);
+if(fileEl){}
 var mt=$('m-toggle');
 if(mt) mt.addEventListener('click',function(){
   if(playing){ pauseMusic(); toast('音乐已暂停 ⏸'); }
@@ -1663,7 +1737,7 @@ document.addEventListener('click',function(){
 });
 currentTrack=0;
 renderPlaylist();
-window.__bgMusic={pause:pauseMusic,resume:startMusic,isPlaying:function(){return playing;}};
+window.__bgMusic={pause:pauseMusic,resume:startMusic,isPlaying:function(){return playing;},src:function(){return fileEl?fileEl.currentSrc:'';}};
 
 /* ============ 愿望签 ============ */
 var LOTTERY=[
@@ -1804,6 +1878,8 @@ var blown=false;
 var bb=$('blow-btn');
 function blowCandles(){
   if(blown) return; blown=true;
+  var cakeEl=$('cake-elm');
+  if(cakeEl) cakeEl.classList.add('wished');
   var candles=document.querySelectorAll('.candle');
   Array.prototype.forEach.call(candles,function(c,i){
     setTimeout(function(){ c.classList.add('out'); }, i*200);
@@ -1813,6 +1889,9 @@ function blowCandles(){
     note.textContent='愿望已经藏进风里啦 —— 十八岁生日快乐，莲莲 🎂';
     note.style.opacity=1;
   },400); }
+  var wrap=document.querySelector('.candles');
+  if(wrap){ wrap.classList.add('blow'); setTimeout(function(){ wrap.classList.remove('blow'); },900); }
+  setTimeout(function(){ if(wrap) wrap.classList.add('all-out'); },760);
   if(bb){ bb.textContent='✨ 愿望已许下'; bb.disabled=true; }
   toast('愿望已许下，十八岁快乐！🎂');
   // 先放一圈小烟花，再放一朵大烟花
@@ -1847,6 +1926,17 @@ if(fv){
     if(fc && fv.paused) fc.classList.remove('hide');
   });
   fv.addEventListener('waiting',function(){ if(fl) fl.classList.add('on'); });
+  /* 外部源取不到时，自动切本地 llsr.mp4，避免点了半天没画面 */
+  var vFallback=false;
+  fv.addEventListener('error',function(){
+    if(vFallback) return;
+    var cur=fv.currentSrc||'';
+    if(cur.indexOf('media.doubao.com')>-1){
+      vFallback=true;
+      fv.src='llsr.mp4'; fv.load();
+      if(!fv.paused){ try{ fv.play(); }catch(e){} }
+    }
+  },true);
   ['playing','canplay','timeupdate','seeking'].forEach(function(ev){
     fv.addEventListener(ev,function(){ if(fl) fl.classList.remove('on'); });
   });
