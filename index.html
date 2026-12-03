@@ -4,16 +4,16 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>莲莲，生日快乐</title>
-<link rel="icon" href="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TdGqbraSsoF79oxT9ptcNJQsnrb" type="image/jpeg">
+<link rel="icon" href="photo2.jpg" type="image/jpeg">
 <meta name="description" content="妹妹 · 十八岁生日快乐，一份来自哥哥的生日祝福">
 <meta property="og:title" content="你有一份来自哥哥的生日祝福">
 <meta property="og:description" content="妹妹 · 十八岁生日快乐">
-<meta property="og:image" content="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TdGqbraSsoF79oxT9ptcNJQsnrb">
+<meta property="og:image" content="photo2.jpg">
 <meta property="og:url" content="https://huyi7527.github.io/llsr/">
 <meta property="og:type" content="website">
 <meta itemprop="name" content="你有一份来自哥哥的生日祝福">
 <meta itemprop="description" content="妹妹 · 十八岁生日快乐">
-<meta itemprop="image" content="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TdGqbraSsoF79oxT9ptcNJQsnrb">
+<meta itemprop="image" content="photo2.jpg">
 <link rel="stylesheet" href="https://miaoda.feishu.cn/fonts/css2?family=Noto+Serif+SC:wght@400;600;700;900&family=Noto+Sans+SC:wght@300;400;500;700&display=swap">
 <style>
 :root{
@@ -80,6 +80,19 @@ nav{position:sticky;top:0;z-index:40;backdrop-filter:blur(14px);
 .clock{text-align:right;font-variant-numeric:tabular-nums;line-height:1.3}
 .clock .time{font-size:17px;font-weight:600;color:var(--mint);letter-spacing:1px;white-space:nowrap}
 .clock .date{font-size:12px;color:var(--sub);white-space:nowrap}
+
+/* 阅读进度条 · 小熊行走 */
+.scroll-bar{position:fixed;left:0;top:0;height:24px;width:100%;z-index:70;pointer-events:none}
+.sb-line{position:absolute;left:0;top:20px;width:100%;height:3px;background:rgba(255,255,255,.10)}
+.sb-line i{display:block;height:100%;width:0;border-radius:0 3px 3px 0;
+  background:linear-gradient(90deg,var(--leaf),var(--mint),var(--lilac));
+  box-shadow:0 0 12px color-mix(in srgb,var(--mint) 65%,transparent)}
+.sb-bear{position:absolute;top:2px;left:0;width:20px;height:20px;display:flex;align-items:center;justify-content:center;
+  font-size:16px;line-height:1;transform:translateX(-10px);transition:left .06s linear;
+  filter:drop-shadow(0 3px 6px rgba(0,0,0,.45));animation:bearStep .62s ease-in-out infinite}
+@keyframes bearStep{0%,100%{transform:translateX(-10px) translateY(0) rotate(-5deg)}50%{transform:translateX(-10px) translateY(-2px) rotate(5deg)}}
+.sb-paw{position:absolute;top:8px;font-size:8px;color:color-mix(in srgb,var(--mint) 55%,transparent);
+  opacity:0;animation:pawFade 1.4s ease-out forwards}
 
 /* ===== Hero ===== */
 header{padding:56px 0 30px}
@@ -231,10 +244,199 @@ section{padding:50px 0}
 .whisper p{font-family:"Noto Serif SC",serif;color:var(--mint);font-size:clamp(15px,2.2vw,18px);line-height:1.8;transition:opacity .4s ease;min-height:2.6em}
 .whisper .wh-label{display:block;font-family:"Noto Sans SC",sans-serif;font-size:12px;color:var(--muted);letter-spacing:2px;margin-bottom:8px}
 
+/* ===== 生日影像 ===== */
+.film-stage{max-width:860px;margin:0 auto}
+.film-frame{position:relative;padding:12px;border-radius:32px;
+  background:linear-gradient(145deg,color-mix(in srgb,var(--mint) 55%,transparent),color-mix(in srgb,var(--lilac) 30%,transparent) 45%,color-mix(in srgb,var(--gold) 35%,transparent));
+  box-shadow:0 28px 70px rgba(4,18,10,.5),0 0 60px color-mix(in srgb,var(--leaf) 22%,transparent);transition:.4s}
+.film-frame:hover{transform:translateY(-4px);box-shadow:0 34px 84px rgba(4,18,10,.55),0 0 80px color-mix(in srgb,var(--leaf) 30%,transparent)}
+.film-frame::before{content:"";position:absolute;inset:-2px;border-radius:34px;padding:1.5px;
+  background:linear-gradient(150deg,var(--mint),transparent 35%,transparent 65%,var(--lilac));
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.85}
+.film-inner{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;
+  background:
+    linear-gradient(160deg,rgba(6,22,13,.32),rgba(4,16,10,.55)),
+    url("photo2.jpg") center/cover no-repeat,
+    linear-gradient(150deg,#0a2a1a,#06170f 70%);
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
+.film-video{width:100%;height:100%;display:block;object-fit:cover;background:#04120a}
+/* 未播放时不显示原生控制条，由封面承担引导 */
+.film-video::-webkit-media-controls-enclosure{display:none}
+.film-video.playing::-webkit-media-controls-enclosure{display:block}
+.film-cover{position:absolute;inset:0;border:none;cursor:pointer;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:radial-gradient(circle at 50% 45%,rgba(6,26,16,.25),rgba(4,14,9,.72));backdrop-filter:blur(1px);transition:.35s}
+.film-cover:hover{background:radial-gradient(circle at 50% 45%,rgba(6,26,16,.1),rgba(4,14,9,.6))}
+.film-cover.hide{opacity:0;pointer-events:none;visibility:hidden}
+.film-play{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#04210f;
+  background:linear-gradient(140deg,var(--mint),var(--leaf));box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 0 color-mix(in srgb,var(--mint) 60%,transparent);
+  animation:playPulse 2.4s ease-out infinite;padding-left:4px}
+@keyframes playPulse{0%{box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 0 color-mix(in srgb,var(--mint) 55%,transparent)}70%{box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 22px transparent}100%{box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 0 transparent}}
+.film-cover-text{font-family:"Noto Serif SC",serif;font-size:15px;color:#eafff2;letter-spacing:2px;text-shadow:0 2px 10px rgba(0,0,0,.6)}
+.film-badge{position:absolute;top:16px;left:16px;z-index:3;display:flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;
+  background:rgba(4,20,12,.6);border:1px solid var(--line);color:var(--soft);font-size:12px;letter-spacing:1px;backdrop-filter:blur(8px)}
+.film-badge i{width:7px;height:7px;border-radius:50%;background:#ff5f6d;box-shadow:0 0 8px #ff5f6d;animation:pulse 1.8s infinite;font-style:normal}
+.film-cap{margin-top:20px;text-align:center;color:var(--sub);font-size:14px;line-height:1.9}
+.film-cap b{color:var(--mint);font-weight:500}
+/* 影像下方的羊年寄语卡 */
+.film-note{position:relative;margin-top:26px;padding:26px 24px 22px;border-radius:22px;overflow:hidden;
+  background:linear-gradient(160deg,color-mix(in srgb,var(--mint) 13%,transparent),color-mix(in srgb,var(--lilac) 9%,transparent));
+  border:1px solid var(--line);box-shadow:0 16px 46px rgba(0,0,0,.3),inset 0 1px 0 rgba(255,255,255,.05)}
+.film-note::after{content:"";position:absolute;top:0;left:-40%;width:45%;height:100%;pointer-events:none;
+  background:linear-gradient(100deg,transparent,color-mix(in srgb,var(--mint) 10%,transparent),transparent);
+  transform:skewX(-16deg);animation:fnSweep 9s ease-in-out infinite}
+@keyframes fnSweep{0%{left:-45%}60%{left:120%}100%{left:120%}}
+.fn-head{display:flex;align-items:center;gap:9px;justify-content:center;margin-bottom:16px;
+  font-size:11.5px;letter-spacing:3px;color:color-mix(in srgb,var(--mint) 85%,#fff)}
+.fn-dot{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);animation:pulse 2.2s infinite}
+.fn-body{position:relative;z-index:2;font-family:"Noto Serif SC",serif;text-align:center;
+  font-size:clamp(15px,2.2vw,18px);line-height:2.15;color:var(--ink);letter-spacing:.8px;text-wrap:pretty}
+.fn-body em{font-style:normal;font-weight:600;color:var(--mint);text-shadow:0 0 20px color-mix(in srgb,var(--mint) 40%,transparent)}
+.fn-w{font-weight:600;color:#e8fff2;position:relative}
+.fn-foot{margin-top:16px;padding-top:14px;border-top:1px dashed color-mix(in srgb,var(--mint) 22%,transparent);
+  text-align:center;font-size:11.5px;letter-spacing:1.5px;color:var(--muted)}
+/* 逐段浮现 */
+body.js-on .film-note .fn-seg{display:inline-block;opacity:0;transform:translateY(10px);filter:blur(2px);
+  transition:opacity .8s ease,transform .8s cubic-bezier(.2,.8,.2,1),filter .8s ease}
+body.js-on .film-note.show .fn-seg{opacity:1;transform:none;filter:none}
+body.js-on .film-note .fn-head,body.js-on .film-note .fn-foot{opacity:0;transition:opacity .9s ease}
+body.js-on .film-note.show .fn-head{opacity:1;transition-delay:.1s}
+body.js-on .film-note.show .fn-foot{opacity:1;transition-delay:2.2s}
+body.js-on .film-note.show .fn-body span:nth-child(2){transition-delay:0.13s}
+body.js-on .film-note.show .fn-body span:nth-child(3){transition-delay:0.26s}
+body.js-on .film-note.show .fn-body span:nth-child(4){transition-delay:0.39s}
+body.js-on .film-note.show .fn-body span:nth-child(5){transition-delay:0.52s}
+body.js-on .film-note.show .fn-body span:nth-child(6){transition-delay:0.65s}
+body.js-on .film-note.show .fn-body span:nth-child(7){transition-delay:0.78s}
+body.js-on .film-note.show .fn-body span:nth-child(8){transition-delay:0.91s}
+body.js-on .film-note.show .fn-body span:nth-child(9){transition-delay:1.04s}
+body.js-on .film-note.show .fn-body span:nth-child(10){transition-delay:1.17s}
+body.js-on .film-note.show .fn-body span:nth-child(11){transition-delay:1.30s}
+body.js-on .film-note.show .fn-body span:nth-child(12){transition-delay:1.43s}
+body.js-on .film-note.show .fn-body span:nth-child(13){transition-delay:1.56s}
+body.js-on .film-note.show .fn-body span:nth-child(14){transition-delay:1.69s}
+body.js-on .film-note.show .fn-body span:nth-child(15){transition-delay:1.82s}
+body.js-on .film-note.show .fn-body span:nth-child(16){transition-delay:1.95s}
+@media (prefers-reduced-motion:reduce){
+  .film-note::after{animation:none}
+  body.js-on .film-note .fn-seg,body.js-on .film-note .fn-head,body.js-on .film-note .fn-foot{opacity:1;transform:none;filter:none;transition:none}
+}
+
 /* 寄语 */
-.message{background:linear-gradient(160deg,color-mix(in srgb,var(--mint) 14%,transparent),color-mix(in srgb,var(--lilac) 10%,transparent));border:1px solid var(--line);border-radius:28px;padding:38px 30px;text-align:center}
-.message p{font-family:"Noto Serif SC",serif;font-size:clamp(17px,2.5vw,22px);line-height:2;color:var(--ink)}
-.message .sign{margin-top:18px;color:var(--mint);font-size:14px;letter-spacing:2px;white-space:nowrap}
+.message{position:relative;overflow:hidden;padding:46px 30px 40px;text-align:center;
+  background:
+    radial-gradient(120% 100% at 50% 0%,color-mix(in srgb,var(--mint) 16%,transparent) 0%,transparent 62%),
+    linear-gradient(165deg,color-mix(in srgb,var(--mint) 12%,transparent),color-mix(in srgb,var(--lilac) 10%,transparent));
+  border:1px solid var(--line);border-radius:30px;
+  box-shadow:0 20px 60px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.06)}
+.message::before{content:"";position:absolute;inset:9px;border-radius:24px;border:1px solid color-mix(in srgb,var(--mint) 16%,transparent);pointer-events:none}
+.message::after{content:"";position:absolute;top:-40%;left:-60%;width:60%;height:180%;pointer-events:none;
+  background:linear-gradient(100deg,transparent 0%,color-mix(in srgb,var(--mint) 12%,transparent) 50%,transparent 100%);
+  transform:skewX(-14deg);animation:msgSweep 9s ease-in-out infinite}
+@keyframes msgSweep{0%{left:-60%}55%{left:110%}100%{left:110%}}
+.msg-orn{display:block;font-size:13px;letter-spacing:6px;color:color-mix(in srgb,var(--mint) 75%,transparent);margin-bottom:22px}
+.msg-quote{position:absolute;top:6px;left:22px;font-family:"Noto Serif SC",serif;font-size:64px;line-height:1;color:color-mix(in srgb,var(--mint) 20%,transparent);pointer-events:none;user-select:none}
+.msg-lines{position:relative;z-index:2}
+.msg-line{font-family:"Noto Serif SC",serif;font-size:clamp(17px,2.5vw,22px);line-height:2.05;color:var(--ink);margin:0 0 2px;
+  letter-spacing:.6px;text-wrap:pretty}
+.msg-line b{font-weight:600;color:var(--mint);letter-spacing:.5px;
+  text-shadow:0 0 22px color-mix(in srgb,var(--mint) 45%,transparent),0 1px 0 rgba(0,0,0,.25)}
+.msg-div{display:flex;align-items:center;gap:12px;justify-content:center;margin:22px auto 18px;max-width:240px;color:color-mix(in srgb,var(--mint) 55%,transparent);font-size:11px}
+.msg-div::before,.msg-div::after{content:"";height:1px;flex:1;background:linear-gradient(90deg,transparent,color-mix(in srgb,var(--mint) 40%,transparent),transparent)}
+.message .sign{margin-top:6px;font-family:"Noto Serif SC",serif;font-size:15px;letter-spacing:2.5px;white-space:nowrap;
+  background:linear-gradient(100deg,var(--mint) 0%,#ffffff 42%,var(--mint) 62%,var(--lilac) 100%);
+  background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
+  animation:signShine 7s ease-in-out infinite}
+@keyframes signShine{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.message .msg-orn{animation:ornBreath 4.5s ease-in-out infinite}
+@keyframes ornBreath{0%,100%{opacity:.55;letter-spacing:6px}50%{opacity:1;letter-spacing:8px}}
+.msg-made{margin-top:14px;font-size:11px;letter-spacing:3px;color:var(--muted);white-space:nowrap}
+/* 逐句渐显（无 JS 时直接可见） */
+body.js-on .message .msg-line{opacity:0;transform:translateY(16px);filter:blur(3px);
+  transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1),filter .9s ease}
+body.js-on .message.show .msg-line{opacity:1;transform:none;filter:none}
+body.js-on .message.show .msg-line:nth-child(1){transition-delay:.1s}
+body.js-on .message.show .msg-line:nth-child(2){transition-delay:.55s}
+body.js-on .message.show .msg-line:nth-child(3){transition-delay:1s}
+body.js-on .message.show .msg-line:nth-child(4){transition-delay:1.45s}
+body.js-on .message .msg-orn,body.js-on .message .msg-div,body.js-on .message .sign,body.js-on .message .msg-made{
+  opacity:0;transition:opacity 1s ease .2s}
+body.js-on .message.show .msg-orn{opacity:1;transition-delay:.05s}
+body.js-on .message.show .msg-div{opacity:1;transition-delay:1.9s}
+body.js-on .message.show .sign{opacity:1;transition-delay:2.1s}
+body.js-on .message.show .msg-made{opacity:1;transition-delay:2.4s}
+@media (prefers-reduced-motion:reduce){
+  .message::after{animation:none}
+  body.js-on .message .msg-line,body.js-on .message .msg-orn,body.js-on .message .msg-div,
+  body.js-on .message .sign,body.js-on .message .msg-made{opacity:1;transform:none;filter:none;transition:none}
+}
+
+/* 结尾小按钮 */
+.piano-entry-wrap{display:flex;justify-content:center;margin-top:26px}
+.piano-entry{display:inline-flex;align-items:center;gap:10px;padding:12px 22px;border-radius:999px;cursor:pointer;
+  border:1px solid color-mix(in srgb,var(--mint) 38%,transparent);
+  background:linear-gradient(120deg,color-mix(in srgb,var(--mint) 14%,transparent),color-mix(in srgb,var(--lilac) 12%,transparent));
+  color:var(--ink);font-size:13.5px;letter-spacing:1px;backdrop-filter:blur(8px);
+  box-shadow:0 10px 30px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.08);transition:.25s}
+.piano-entry:hover{transform:translateY(-2px);border-color:var(--mint);box-shadow:0 16px 40px rgba(0,0,0,.34),0 0 0 4px color-mix(in srgb,var(--mint) 12%,transparent)}
+.piano-entry:active{transform:translateY(0) scale(.98)}
+.pe-ico{font-size:17px;filter:drop-shadow(0 0 6px color-mix(in srgb,var(--mint) 60%,transparent));animation:peBow 3.6s ease-in-out infinite}
+@keyframes peBow{0%,100%{transform:rotate(-6deg)}50%{transform:rotate(6deg)}}
+.pe-arrow{color:var(--mint);font-size:14px;transition:.25s}
+.piano-entry:hover .pe-arrow{transform:translateX(4px)}
+
+/* 小钢琴弹窗 */
+.piano-modal{position:fixed;inset:0;z-index:120;display:flex;align-items:center;justify-content:center;padding:18px;
+  background:radial-gradient(900px 600px at 50% 35%,rgba(6,26,17,.72),rgba(2,10,6,.9));backdrop-filter:blur(10px);
+  opacity:0;pointer-events:none;transition:.35s ease}
+.piano-modal.show{opacity:1;pointer-events:auto}
+.piano-card{width:min(560px,100%);max-height:92vh;overflow:auto;border-radius:26px;padding:22px 20px 18px;
+  background:linear-gradient(165deg,color-mix(in srgb,var(--bg1) 94%,#000),color-mix(in srgb,var(--bg2) 92%,#000));
+  border:1px solid var(--line);box-shadow:0 40px 90px rgba(0,0,0,.6);transform:translateY(16px) scale(.97);transition:.35s cubic-bezier(.2,.9,.3,1.15)}
+.piano-modal.show .piano-card{transform:none}
+.pc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:16px}
+.pc-title h3{font-family:"Noto Serif SC",serif;font-size:19px;color:var(--ink);margin:0 0 6px;letter-spacing:1px}
+.pc-title p{margin:0;font-size:12px;color:var(--muted);letter-spacing:.5px}
+.pc-close{flex:none;width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--card);
+  color:var(--sub);cursor:pointer;font-size:13px;transition:.2s}
+.pc-close:hover{color:var(--ink);background:rgba(155,232,191,.16)}
+.piano-stage{overflow-x:auto;-webkit-overflow-scrolling:touch;padding:14px 6px 20px;border-radius:18px;
+  background:linear-gradient(180deg,rgba(255,255,255,.03),rgba(0,0,0,.25));border:1px solid var(--line)}
+.piano-keys{position:relative;min-width:420px;height:172px;margin:0 auto;display:flex;gap:0;user-select:none;-webkit-user-select:none}
+.pk-white{position:relative;flex:1 1 0;border-radius:0 0 7px 7px;cursor:pointer;
+  background:linear-gradient(180deg,#f7fffb 0%,#e9f7ef 72%,#d7ecdf 100%);
+  border:1px solid rgba(0,0,0,.16);border-top:none;box-shadow:inset 0 -6px 10px rgba(0,0,0,.08),0 5px 10px rgba(0,0,0,.25);
+  transition:transform .07s ease,box-shadow .12s ease,filter .12s}
+.pk-white:last-child{border-right:1px solid rgba(0,0,0,.16)}
+.pk-white .pk-label{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:9.5px;color:#8aa79a;letter-spacing:.5px}
+.pk-white.active{transform:translateY(3px);background:linear-gradient(180deg,#d8fbeb,#aef0cf);
+  box-shadow:inset 0 -3px 8px rgba(0,0,0,.16),0 0 24px color-mix(in srgb,var(--mint) 55%,transparent)}
+.pk-black{position:absolute;top:0;height:62%;border-radius:0 0 6px 6px;cursor:pointer;z-index:3;
+  background:linear-gradient(180deg,#11201a 0%,#0a1511 70%,#20342a 100%);
+  border:1px solid rgba(0,0,0,.7);box-shadow:0 5px 9px rgba(0,0,0,.5),inset 0 -3px 6px rgba(255,255,255,.08);
+  transition:transform .07s ease,box-shadow .12s,filter .12s}
+.pk-black.active{transform:translateY(3px);filter:brightness(1.5);
+  box-shadow:0 0 22px color-mix(in srgb,var(--mint) 50%,transparent)}
+.pk-black::after{content:"";position:absolute;left:12%;right:12%;bottom:6px;height:26%;border-radius:4px;
+  background:linear-gradient(180deg,rgba(155,232,191,.14),transparent)}
+.piano-actions{display:flex;gap:10px;justify-content:center;margin-top:14px}
+.pa-btn{padding:10px 18px;border-radius:999px;cursor:pointer;font-size:13px;border:1px solid var(--line);
+  background:var(--card);color:var(--sub);transition:.2s;white-space:nowrap}
+.pa-btn:hover{color:var(--ink);background:rgba(155,232,191,.14)}
+.pa-btn.pa-main{border:none;background:linear-gradient(120deg,var(--leaf),var(--mint));color:#062815;font-weight:500;
+  box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.pa-btn.pa-main:hover{filter:brightness(1.06)}
+.piano-tip{margin-top:12px;text-align:center;font-size:11px;color:var(--muted);letter-spacing:1px}
+/* 弹奏飘音符 */
+.pk-float{position:fixed;z-index:130;pointer-events:none;font-size:16px;color:var(--mint);
+  animation:pkFloat 1.1s ease-out forwards;text-shadow:0 0 10px color-mix(in srgb,var(--mint) 60%,transparent)}
+@keyframes pkFloat{0%{opacity:0;transform:translate(-50%,0) scale(.7)}25%{opacity:1}100%{opacity:0;transform:translate(-50%,-58px) scale(1.15)}}
+@media (max-width:520px){
+  .piano-card{border-radius:22px;padding:18px 14px 14px}
+  .pc-title h3{font-size:17px}
+  .piano-entry{font-size:12.5px;padding:11px 18px}
+  .piano-keys{min-width:296px;height:150px}
+  .pk-white .pk-label{font-size:8.5px;bottom:6px}
+}
 
 /* 页脚版权 */
 footer{padding:34px 20px 90px;text-align:center;color:var(--muted);font-size:13px;line-height:2}
@@ -276,16 +478,67 @@ body.js-on .reveal.show{opacity:1;transform:none}
 }
 
 /* ===== 音乐控件 ===== */
-.music-box{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;align-items:center;gap:10px;
-  background:color-mix(in srgb,var(--bg2) 85%,transparent);border:1px solid var(--line);border-radius:999px;padding:8px 10px;backdrop-filter:blur(12px);box-shadow:0 12px 30px rgba(0,0,0,.35)}
-.music-box button{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;font-size:15px;display:flex;align-items:center;justify-content:center;transition:.2s;flex:none}
-.music-box button:hover{background:rgba(155,232,191,.18)}
-.music-box .m-toggle{background:linear-gradient(120deg,var(--leaf),var(--mint));color:#062815;border:none;width:44px;height:44px;font-size:17px}
-.m-info{line-height:1.3;min-width:96px}
-.m-title{font-size:13px;color:var(--ink);white-space:nowrap}
+.music-box{display:flex;align-items:center;gap:8px;padding:6px;
+  background:rgba(10,30,20,.16);border:1px solid rgba(255,255,255,.10);border-radius:999px;
+  backdrop-filter:blur(6px) saturate(120%);box-shadow:0 8px 22px rgba(0,0,0,.18);transition:background .3s,opacity .3s}
+.music-box:hover{background:rgba(10,30,20,.30)}
+.music-box button{width:36px;height:36px;border-radius:50%;border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.06);color:var(--ink);cursor:pointer;font-size:14px;display:flex;align-items:center;justify-content:center;transition:.2s;flex:none}
+.music-box button:hover{background:rgba(155,232,191,.22)}
+.music-box .m-toggle{background:linear-gradient(120deg,color-mix(in srgb,var(--leaf) 82%,transparent),color-mix(in srgb,var(--mint) 88%,transparent));
+  color:#062815;border:none;width:40px;height:40px;font-size:16px;box-shadow:0 6px 16px rgba(0,0,0,.22)}
+.m-info{display:none}
+/* 常显歌名小条（毛玻璃、极轻） */
+.m-chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;padding:4px 11px;border-radius:999px;
+  background:rgba(10,30,20,.18);border:1px solid rgba(255,255,255,.10);backdrop-filter:blur(6px);
+  font-size:11.5px;color:color-mix(in srgb,var(--ink) 88%,transparent);letter-spacing:.3px;line-height:1.4}
+.m-chip .mc-note{color:var(--mint);font-size:12px;animation:mcBeat 1.6s ease-in-out infinite}
+@keyframes mcBeat{0%,100%{opacity:.55;transform:scale(.94)}50%{opacity:1;transform:scale(1.05)}}
+.m-chip.paused .mc-note{animation:none;opacity:.5}
+.m-chip .mc-name{max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.m-chip .mc-idx{color:var(--muted);font-size:10.5px}
+.m-title{font-size:13px;color:var(--ink);white-space:nowrap;max-width:132px;overflow:hidden;text-overflow:ellipsis}
 .m-sub{font-size:11px;color:var(--muted);white-space:nowrap}
+.music-wrap{position:fixed;right:18px;bottom:18px;z-index:60;display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.music-wrap .music-box{position:static;right:auto;bottom:auto}
+#m-list{font-size:16px}
+/* 歌单面板 */
+.playlist{width:246px;background:color-mix(in srgb,var(--bg1) 92%,transparent);border:1px solid var(--line);border-radius:20px;
+  padding:14px 12px 10px;backdrop-filter:blur(14px);box-shadow:0 20px 48px rgba(0,0,0,.45);
+  opacity:0;transform:translateY(10px) scale(.97);pointer-events:none;transition:.28s ease}
+.playlist.show{opacity:1;transform:none;pointer-events:auto}
+.pl-head{display:flex;align-items:center;justify-content:space-between;padding:0 4px 10px;border-bottom:1px dashed var(--line);
+  font-family:"Noto Serif SC",serif;font-size:13px;color:var(--soft);letter-spacing:1px}
+.pl-count{font-size:11px;color:var(--muted);font-family:inherit;letter-spacing:0}
+.pl-list{list-style:none;margin:8px 0 0;padding:0}
+.pl-item{display:flex;align-items:center;gap:9px;padding:9px 8px;border-radius:12px;cursor:pointer;transition:.18s;color:var(--sub);font-size:12.5px;line-height:1.4}
+.pl-item:hover{background:rgba(155,232,191,.12);color:var(--ink)}
+.pl-item .pl-idx{width:18px;flex:none;text-align:center;font-size:11px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pl-item .pl-name{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pl-item .pl-eq{flex:none;display:none;gap:2px;align-items:flex-end;height:12px}
+.pl-item .pl-eq i{display:block;width:2px;background:var(--mint);border-radius:2px;animation:eq 1s ease-in-out infinite}
+.pl-item .pl-eq i:nth-child(1){height:7px;animation-delay:0s}
+.pl-item .pl-eq i:nth-child(2){height:12px;animation-delay:.22s}
+.pl-item .pl-eq i:nth-child(3){height:9px;animation-delay:.44s}
+@keyframes eq{0%,100%{transform:scaleY(.55)}50%{transform:scaleY(1)}}
+.pl-item.active{background:linear-gradient(100deg,rgba(155,232,191,.22),rgba(196,181,253,.12));color:var(--mint)}
+.pl-item.active .pl-idx{color:var(--mint)}
+.pl-item.active .pl-eq{display:flex}
+.pl-item.paused .pl-eq i{animation-play-state:paused}
+.pl-tip{padding:10px 4px 2px;font-size:10.5px;color:var(--muted);letter-spacing:.5px;text-align:right}
 
-/* ===== 回到顶部（左上角） ===== */
+
+/* 稍后再看 · 确认弹窗 */
+.modal-later{position:fixed;inset:0;z-index:110;display:flex;align-items:center;justify-content:center;padding:20px;
+  background:rgba(3,14,9,.6);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:.3s ease}
+.modal-later.show{opacity:1;pointer-events:auto}
+.later-card{max-width:380px;width:100%;background:linear-gradient(160deg,color-mix(in srgb,var(--bg1) 95%,#000),color-mix(in srgb,var(--bg2) 95%,#000));border:1px solid var(--line);border-radius:26px;padding:34px 26px;text-align:center;box-shadow:0 30px 70px rgba(0,0,0,.5);animation:pop .5s cubic-bezier(.2,.9,.3,1.2)}
+.later-card .later-icon{font-size:36px;margin-bottom:12px}
+.later-card h3{font-family:"Noto Serif SC",serif;font-size:20px;margin-bottom:10px;line-height:1.5;color:var(--ink)}
+.later-card p{color:var(--sub);font-size:13.5px;line-height:1.8;margin-bottom:22px}
+.later-card .entry-btns{gap:10px}
+
+/* 回到顶部（左上角） ===== */
 .back-top{position:fixed;left:18px;top:78px;z-index:60;width:46px;height:46px;border-radius:50%;
   border:1px solid var(--line);background:color-mix(in srgb,var(--bg2) 85%,transparent);color:var(--mint);cursor:pointer;
   display:flex;align-items:center;justify-content:center;font-size:19px;backdrop-filter:blur(12px);
@@ -325,8 +578,16 @@ body.js-on .reveal.show{opacity:1;transform:none}
   section{padding:36px 0}
   header{padding:38px 0 20px}
   .gallery-grid{gap:14px}
+  .film-inner{aspect-ratio:4/3}
+  .film-frame{padding:8px;border-radius:26px}
+  .film-inner{border-radius:18px}
 }
 @media(max-width:520px){
+  .film-inner{aspect-ratio:1/1}
+  .film-play{width:60px;height:60px;font-size:21px}
+  .film-cover-text{font-size:13px;letter-spacing:1px}
+  .film-badge{font-size:11px;padding:5px 10px;top:10px;left:10px}
+  .film-cap{font-size:13px}
   .countdown{grid-template-columns:repeat(2,1fr)}
   .unlock-grid{grid-template-columns:1fr}
   .nav-inner{padding:11px 16px;gap:10px}
@@ -338,6 +599,8 @@ body.js-on .reveal.show{opacity:1;transform:none}
   .adult{padding:28px 18px}
   .adult::before{font-size:110px}
   .m-info{display:none}
+  .m-chip{padding:3px 9px;font-size:10.5px}
+  .m-chip .mc-name{max-width:150px}
   .sec-title h2{font-size:20px}
   .count-box{padding:16px 12px}
   .cb-title{font-size:13px}
@@ -345,6 +608,10 @@ body.js-on .reveal.show{opacity:1;transform:none}
   .unlock h3{font-size:15.5px}
   .unlock h3,.unlock .tag,.wish h3,.group-title span,.sec-title p,.entry-meta span{white-space:normal}
   .toast{white-space:normal;text-align:center;max-width:86vw}
+  /* 小屏音乐控件收成一个圆钮，避免遮住正文 */
+  .music-box{right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:5px;gap:5px}
+  .music-box button{width:34px;height:34px;font-size:13px}
+  .music-box .m-toggle{width:40px;height:40px;font-size:15px}
 }
 </style>
 </head>
@@ -353,6 +620,7 @@ body.js-on .reveal.show{opacity:1;transform:none}
 <div class="orb o1"></div>
 <div class="orb o2"></div>
 <canvas id="bg-canvas"></canvas>
+<div class="scroll-bar"><div class="sb-line"><i id="scroll-bar-i"></i></div><div class="sb-bear" id="sb-bear">🐻</div></div>
 
 <!-- 开场确认框 -->
 <div id="entry">
@@ -377,6 +645,19 @@ body.js-on .reveal.show{opacity:1;transform:none}
   </div>
 </div>
 
+<!-- 稍后再看 · 确认弹窗 -->
+<div class="modal-later" id="confirm-later">
+  <div class="later-card">
+    <div class="later-icon">💌</div>
+    <h3>真的选择稍后再看吗？</h3>
+    <p>确定后会留在开场页，不进入主页；想继续看生日祝福，点「取消」即可直接进入。</p>
+    <div class="entry-btns">
+      <button class="btn btn-ghost" id="later-cancel">取消 · 直接进入主页</button>
+      <button class="btn btn-gold" id="later-ok">确定 · 稍后再看</button>
+    </div>
+  </div>
+</div>
+
 <!-- 顶部导航 -->
 <nav>
   <div class="nav-inner">
@@ -386,6 +667,7 @@ body.js-on .reveal.show{opacity:1;transform:none}
       <a href="javascript:goTo('unlock')">成年清单</a>
       <a href="javascript:goTo('wishes')">生日祝福</a>
       <a href="javascript:goTo('meaning')">名字心意</a>
+      <a href="javascript:goTo('film')">生日影像</a>
       <a href="javascript:goTo('cake')">生日蛋糕</a>
     </div>
     <div class="nav-right">
@@ -428,7 +710,7 @@ body.js-on .reveal.show{opacity:1;transform:none}
 
     <div class="photo-card">
       <div class="photo-frame">
-        <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TdGqbraSsoF79oxT9ptcNJQsnrb" alt="牟茗莲">
+        <img src="photo2.jpg" alt="牟茗莲">
       </div>
       <div class="float-tag t1">✨ 奥运宝宝<br><b>2008 · 北京</b></div>
       <div class="float-tag t2">🎀 哥哥的妹妹<br><b>十八岁平安喜乐</b></div>
@@ -444,12 +726,20 @@ body.js-on .reveal.show{opacity:1;transform:none}
   </div>
   <div class="gallery-grid">
     <figure class="g-item reveal">
-      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/TdGqbraSsoF79oxT9ptcNJQsnrb" alt="如花似玉">
-      <figcaption>🌸 十八岁 · 如花似玉</figcaption>
+      <img src="childhood_up.jpg" alt="儿时合影">
+      <figcaption>🍼 儿时 · 被抱在怀里的小不点</figcaption>
     </figure>
     <figure class="g-item reveal">
-      <img src="https://media.doubao.com/space/api/box/stream/download/all_by_mount_point/Cl6Lbc3YEoONLNxHTHEckEfAnhg" alt="军训时光">
+      <img src="photo.jpg" alt="军训时光">
       <figcaption>🎖️ 曾经的军训时光</figcaption>
+    </figure>
+    <figure class="g-item reveal">
+      <img src="gaokao.webp" alt="备考时光">
+      <figcaption>✏️ 备考时光 · 一路向前</figcaption>
+    </figure>
+    <figure class="g-item reveal">
+      <img src="photo2.jpg" alt="如花似玉">
+      <figcaption>🌸 十八岁 · 如花似玉</figcaption>
     </figure>
   </div>
 </section>
@@ -520,7 +810,7 @@ body.js-on .reveal.show{opacity:1;transform:none}
       <div class="adult-card">
         <div class="ico">🌿</div>
         <h3>被爱与勇敢</h3>
-        <p>无论长到多少岁，哥哥和家人永远是你的退路和港湾。放心去飞，累了就回头，我们一直都在你身后。</p>
+        <p>无论长到多少岁，哥哥和家人一直都是你的退路和港湾。放心去飞，累了就回头，我们都在你身后。</p>
       </div>
     </div>
   </div>
@@ -682,11 +972,11 @@ body.js-on .reveal.show{opacity:1;transform:none}
   </div>
   <div class="wishes">
     <div class="wish reveal"><h3>📚 学业顺利，门门不挂科</h3><p>愿你这学期考试稳过、科科不挂，绩点节节高；想考的证书一次拿下，大学四年充实又精彩，活成自己喜欢的样子。</p></div>
-    <div class="wish reveal"><h3>🎈 愿你被世界温柔以待</h3><p>从小到大，你都是哥哥最疼爱的妹妹。愿你往后的日子里，遇到的都是善意，走过的都是坦途，笑容永远像今天这样明亮。</p></div>
+    <div class="wish reveal"><h3>🎈 愿你被世界温柔以待</h3><p>从小到大，你都是哥哥心里最宝贝的妹妹。愿你往后的日子里，遇到的都是善意，走过的都是坦途，笑容一直像今天这样明亮。</p></div>
     <div class="wish reveal"><h3>🎓 成年快乐，自在如风</h3><p>恭喜你走进十八岁的大门。愿你保有少女的柔软，也长出大人的坚定；有底气说“不”，也有勇气去争取想要的人生。</p></div>
     <div class="wish reveal"><h3>🍰 愿你三餐四季都有甜</h3><p>愿你心里有梦，兜里有糖，身边有人牵挂。每一个平凡的日子，都能吃出一点点甜；每一个重要的时刻，都有人陪在身边。</p></div>
     <div class="wish reveal"><h3>🎁 愿新的一岁收获惊喜</h3><p>十八岁是崭新的起点。愿你生活有欢喜，健康平安，心想事成，所有期待都如约而至，前路满满是惊喜。</p></div>
-    <div class="wish reveal"><h3>💪 愿你勇敢又有力量</h3><p>遇到困难别一个人硬扛，家人和哥哥永远在你身后。愿你既有乘风破浪的勇气，也有停下来歇一歇的从容。</p></div>
+    <div class="wish reveal"><h3>💪 愿你勇敢又有力量</h3><p>遇到困难别一个人硬扛，家人和哥哥一直都在你身后。愿你既有乘风破浪的勇气，也有停下来歇一歇的从容。</p></div>
   </div>
 </section>
 
@@ -757,13 +1047,83 @@ body.js-on .reveal.show{opacity:1;transform:none}
   </div>
 </section>
 
+<!-- 生日影像 -->
+<section class="wrap" id="film">
+  <div class="sec-title reveal">
+    <h2>童年动画的新年祝福</h2>
+    <p>喜羊羊与灰太狼 · 十二月祝福影像</p>
+  </div>
+  <div class="film-stage reveal">
+    <div class="film-frame">
+      <div class="film-inner">
+        <span class="film-badge"><i></i> 12月祝福 · 羊年将至</span>
+        <video id="film-video" class="film-video" controls playsinline webkit-playsinline x5-playsinline
+               x5-video-player-type="h5" x5-video-player-fullscreen="true" preload="metadata"
+               controlslist="nodownload" disablepictureinpicture
+               poster="photo2.jpg">
+          <source src="llsr.mp4" type="video/mp4">
+        </video>
+        <button class="film-cover" id="film-cover" type="button" aria-label="播放十二月祝福影像">
+          <span class="film-play">▶</span>
+          <span class="film-cover-text">点击播放 · 十二月祝福影像</span>
+        </button>
+      </div>
+    </div>
+    <div class="film-note reveal" id="film-note">
+      <div class="fn-head"><span class="fn-dot"></span>二〇二七 · 羊 年 寄 语</div>
+      <p class="fn-body">
+        <span class="fn-seg">莲莲，<em>2027 羊年将至</em>，愿你有</span><span class="fn-seg fn-w">喜羊羊的机敏</span><span class="fn-seg">，</span><span class="fn-seg fn-w">美羊羊的明媚</span><span class="fn-seg">，</span><span class="fn-seg fn-w">懒羊羊的自在</span><span class="fn-seg">，</span><span class="fn-seg fn-w">沸羊羊的热忱</span><span class="fn-seg">，</span><span class="fn-seg fn-w">暖羊羊的温柔</span><span class="fn-seg">，</span><span class="fn-seg fn-w">灰太狼的执着</span><span class="fn-seg">，</span><span class="fn-seg fn-w">红太狼的果敢</span><span class="fn-seg">，</span><span class="fn-seg">潇洒随心，岁岁舒心。</span>
+      </p>
+      <div class="fn-foot">— 愿你像他们一样，自在、热烈、被温柔以待 —</div>
+    </div>
+  </div>
+</section>
+
 <!-- 寄语 -->
 <section class="wrap">
   <div class="message reveal">
-    <p>“莲莲，十八岁生日快乐。<br>谢谢你来到我们身边，<br>愿你健康、平安、自由、勇敢，被爱包围，闪闪发光。”</p>
-    <div class="sign">—— 家人</div>
+    <div class="msg-quote">“</div>
+    <span class="msg-orn">✦ 十 八 岁 · 生 日 快 乐 ✦</span>
+    <div class="msg-lines">
+      <p class="msg-line">莲莲，<b>十八岁生日快乐。</b></p>
+      <p class="msg-line">谢谢你认真看到这里。</p>
+      <p class="msg-line">愿你健康、平安、自由、勇敢，</p>
+      <p class="msg-line"><b>被爱包围，闪闪发光。</b></p>
+    </div>
+    <div class="msg-div">◆</div>
+    <div class="sign">—— 永远在你身后的哥哥</div>
+    <div class="msg-made">为 莲 莲 精 心 制 作 · 2 0 2 6</div>
+  </div>
+
+  <div class="piano-entry-wrap">
+    <button class="piano-entry" id="piano-open" type="button" aria-label="打开小钢琴">
+      <span class="pe-ico">🎹</span>
+      <span class="pe-txt">弹一首小曲，送给莲莲</span>
+      <span class="pe-arrow">→</span>
+    </button>
   </div>
 </section>
+
+<!-- 小钢琴弹窗 -->
+<div class="piano-modal" id="piano-modal" aria-hidden="true">
+  <div class="piano-card">
+    <div class="pc-head">
+      <div class="pc-title">
+        <h3>给莲莲的小钢琴</h3>
+        <p id="piano-hint">轻点琴键，就会响起音符</p>
+      </div>
+      <button class="pc-close" id="piano-close" type="button" aria-label="关闭">✕</button>
+    </div>
+    <div class="piano-stage">
+      <div class="piano-keys" id="piano-keys"></div>
+    </div>
+    <div class="piano-actions">
+      <button class="pa-btn pa-main" id="piano-demo" type="button">🎵 听一遍生日歌</button>
+      <button class="pa-btn" id="piano-stop" type="button">停止</button>
+    </div>
+    <div class="piano-tip">轻点琴键就能弹 · 也可以直接听生日歌</div>
+  </div>
+</div>
 
 <footer>
   <div class="copy">© 2026 莲莲生日专属纪念册</div>
@@ -775,13 +1135,22 @@ body.js-on .reveal.show{opacity:1;transform:none}
 <button class="back-top" id="back-top" title="回到顶部">↑</button>
 
 <!-- 音乐控件 -->
-<div class="music-box">
-  <button id="m-prev" title="上一首">⏮</button>
-  <button class="m-toggle" id="m-toggle" title="播放 / 暂停">▶</button>
-  <button id="m-next" title="下一首">⏭</button>
-  <div class="m-info">
-    <div class="m-title" id="m-title">星光八音盒</div>
-    <div class="m-sub" id="m-sub">背景音乐 1/3</div>
+<div class="music-wrap">
+  <div class="playlist" id="playlist">
+    <div class="pl-head"><span>🎵 生日歌单</span><span class="pl-count" id="pl-count">共 4 首</span></div>
+    <ul class="pl-list" id="pl-list"></ul>
+    <div class="pl-tip">点任意一首即可切换播放</div>
+  </div>
+  <div class="m-chip" id="m-chip">
+    <span class="mc-note">♪</span>
+    <span class="mc-name" id="m-title">生日快乐（库库小队）</span>
+    <span class="mc-idx" id="m-sub">1/4</span>
+  </div>
+  <div class="music-box">
+    <button id="m-list" title="查看歌单" aria-label="查看歌单">☰</button>
+    <button id="m-prev" title="上一首" aria-label="上一首">⏮</button>
+    <button class="m-toggle" id="m-toggle" title="播放 / 暂停" aria-label="播放或暂停">▶</button>
+    <button id="m-next" title="下一首" aria-label="下一首">⏭</button>
   </div>
 </div>
 
@@ -993,16 +1362,17 @@ function loopFirework(){
 }
 loopFirework();
 
-/* ============ 背景音乐 ============ */
+/* ============ 背景音乐（歌单：真人声歌 + 现场合成） ============ */
 var TRACKS=[
-  {name:'星光八音盒',wave:'sine',tempo:.42,vol:.16,
+  {name:'生日快乐（库库小队）',kind:'file',src:'happy_birthday.mp3'},
+  {name:'星光八音盒',kind:'synth',wave:'sine',tempo:.42,vol:.16,
     notes:[[72,1],[76,1],[79,1],[84,2],[79,1],[76,1],[74,1],[77,1],[81,1],[86,2],[81,1],[77,1],[76,1],[79,1],[83,1],[88,2],[83,1],[79,1],[72,1],[76,1],[79,1],[84,2],[0,2]]},
-  {name:'春日微风',wave:'triangle',tempo:.3,vol:.14,
+  {name:'春日微风',kind:'synth',wave:'triangle',tempo:.3,vol:.14,
     notes:[[76,.5],[79,.5],[81,.5],[84,.5],[81,.5],[79,.5],[76,.5],[74,.5],[72,.5],[74,.5],[76,.5],[79,.5],[76,.5],[74,.5],[72,1],[0,1],[74,.5],[77,.5],[81,.5],[84,.5],[81,.5],[77,.5],[74,.5],[72,.5],[74,.5],[76,.5],[77,.5],[79,.5],[77,.5],[76,.5],[74,1],[0,1]]},
-  {name:'月光森林',wave:'sine',tempo:.5,vol:.13,
+  {name:'月光森林',kind:'synth',wave:'sine',tempo:.5,vol:.13,
     notes:[[60,.75],[64,.75],[67,.75],[72,.75],[76,.75],[72,.75],[67,.75],[64,.75],[62,.75],[65,.75],[69,.75],[74,.75],[69,.75],[65,.75],[62,.75],[59,.75],[60,.75],[64,.75],[67,.75],[72,.75],[79,.75],[72,.75],[67,.75],[64,.75],[55,1],[0,1]]}
 ];
-var audioCtx=null, musicTimer=null, currentTrack=0, playing=false, noteIdx=0, nextTime=0;
+var audioCtx=null, musicTimer=null, currentTrack=0, playing=false, noteIdx=0, nextTime=0, fileEl=null;
 
 function midi(n){ return 440*Math.pow(2,(n-69)/12); }
 function ensureCtx(){
@@ -1028,7 +1398,9 @@ function playNote(n,time,dur,wave,vol){
   o2.start(time); o2.stop(time+dur+.05);
 }
 function scheduler(){
-  var tr=TRACKS[currentTrack], ahead=audioCtx.currentTime+.6;
+  var tr=TRACKS[currentTrack];
+  if(!tr||tr.kind!=='synth'||!audioCtx) return;
+  var ahead=audioCtx.currentTime+.6;
   while(nextTime<ahead){
     var item=tr.notes[noteIdx], n=item[0], beat=item[1];
     var dur=beat*tr.tempo;
@@ -1037,48 +1409,121 @@ function scheduler(){
     noteIdx=(noteIdx+1)%tr.notes.length;
   }
 }
+function stopSynth(){ if(musicTimer){ clearInterval(musicTimer); musicTimer=null; } }
+function ensureFile(){
+  var tr=TRACKS[0];
+  if(!fileEl){
+    fileEl=new Audio();
+    fileEl.loop=true; fileEl.preload='auto'; fileEl.setAttribute('playsinline','');
+    fileEl.src=tr.src; fileEl.volume=.85;
+  }
+  return fileEl;
+}
+function playTrack(){
+  var tr=TRACKS[currentTrack]; if(!tr) return;
+  if(tr.kind==='file'){
+    stopSynth();
+    if(audioCtx&&audioCtx.state==='running'){ try{ audioCtx.suspend(); }catch(e){} }
+    var el=ensureFile();
+    var pr=el.play();
+    if(pr&&pr.catch) pr.catch(function(){ toast('点一下页面任意位置即可播放音乐 🎵'); });
+  } else {
+    if(fileEl&&!fileEl.paused) fileEl.pause();
+    if(!ensureCtx()) return;
+    stopSynth(); noteIdx=0; nextTime=audioCtx.currentTime+.1;
+    musicTimer=setInterval(scheduler,180);
+    if(audioCtx.state==='suspended') audioCtx.resume();
+  }
+  updateMusicUI();
+}
 function updateMusicUI(){
   var t=$('m-toggle'), ti=$('m-title'), sb=$('m-sub');
+  var tr=TRACKS[currentTrack];
   if(t) t.textContent=playing?'⏸':'▶';
-  if(ti) ti.textContent=TRACKS[currentTrack].name;
-  if(sb) sb.textContent='背景音乐 '+(currentTrack+1)+'/'+TRACKS.length;
+  if(ti) ti.textContent=tr?tr.name:'';
+  if(sb) sb.textContent=(currentTrack+1)+'/'+TRACKS.length;
+  var chip=$('m-chip'); if(chip){ if(playing) chip.classList.remove('paused'); else chip.classList.add('paused'); }
+  renderPlaylist();
+}
+function renderPlaylist(){
+  var ul=$('pl-list'); if(!ul) return;
+  if(ul.getAttribute('data-n')!==String(TRACKS.length)){
+    var html='';
+    for(var i=0;i<TRACKS.length;i++){
+      html+='<li class="pl-item" data-i="'+i+'"><span class="pl-idx">'+(i+1)+'</span>'+
+            '<span class="pl-name">'+TRACKS[i].name+'</span>'+
+            '<span class="pl-eq"><i></i><i></i><i></i></span></li>';
+    }
+    ul.innerHTML=html; ul.setAttribute('data-n',String(TRACKS.length));
+  }
+  var items=ul.children;
+  for(var j=0;j<items.length;j++){
+    var on=(j===currentTrack);
+    items[j].className='pl-item'+(on?' active':'')+(on&&!playing?' paused':'');
+  }
+  var pc=$('pl-count'); if(pc) pc.textContent='共 '+TRACKS.length+' 首';
 }
 function startMusic(){
-  if(!ensureCtx()) return;
   if(playing) return;
-  playing=true; noteIdx=0; nextTime=audioCtx.currentTime+.1;
-  musicTimer=setInterval(scheduler,180);
-  updateMusicUI();
+  playing=true;
+  playTrack();
 }
 function pauseMusic(){
-  playing=false; if(musicTimer) clearInterval(musicTimer);
-  if(audioCtx) audioCtx.suspend();
+  playing=false; stopSynth();
+  if(fileEl&&!fileEl.paused) fileEl.pause();
+  if(audioCtx&&audioCtx.state==='running'){ try{ audioCtx.suspend(); }catch(e){} }
   updateMusicUI();
 }
-function loadTrack(i){
-  currentTrack=(i+TRACKS.length)%TRACKS.length;
+function loadTrack(i,quiet){
+  var n=TRACKS.length;
+  currentTrack=((i%n)+n)%n;
   noteIdx=0;
-  if(audioCtx) nextTime=audioCtx.currentTime+.1;
-  updateMusicUI();
-  toast('已切换到《'+TRACKS[currentTrack].name+'》🎵');
-  if(playing&&audioCtx&&audioCtx.state==='suspended') audioCtx.resume();
+  if(playing){ playTrack(); }
+  else{ updateMusicUI(); }
+  if(!quiet) toast('已切换到《'+TRACKS[currentTrack].name+'》🎵');
 }
+
 var mt=$('m-toggle');
 if(mt) mt.addEventListener('click',function(){
   if(playing){ pauseMusic(); toast('音乐已暂停 ⏸'); }
-  else{ startMusic(); toast('音乐播放中 ▶'); }
+  else{ startMusic(); toast('正在播放《'+TRACKS[currentTrack].name+'》▶'); }
 });
 var mp=$('m-prev'); if(mp) mp.addEventListener('click',function(){ loadTrack(currentTrack-1); });
 var mn=$('m-next'); if(mn) mn.addEventListener('click',function(){ loadTrack(currentTrack+1); });
+var mbList=$('m-list'), plBox=$('playlist');
+if(mbList&&plBox){
+  mbList.addEventListener('click',function(ev){
+    ev.stopPropagation();
+    plBox.classList.toggle('show');
+    renderPlaylist();
+  });
+  var ul0=$('pl-list');
+  if(ul0) ul0.addEventListener('click',function(ev){
+    var li=ev.target.closest?ev.target.closest('.pl-item'):null;
+    if(!li) return;
+    var i=parseInt(li.getAttribute('data-i'),10);
+    currentTrack=i;
+    if(!playing){ playing=true; }
+    playTrack(); toast('正在播放《'+TRACKS[currentTrack].name+'》▶');
+  });
+  document.addEventListener('click',function(ev){
+    if(!plBox.classList.contains('show')) return;
+    if(plBox.contains(ev.target)||ev.target===mbList) return;
+    plBox.classList.remove('show');
+  });
+}
 document.addEventListener('click',function(){
   if(playing&&audioCtx&&audioCtx.state==='suspended') audioCtx.resume();
 });
+currentTrack=0;
+renderPlaylist();
+window.__bgMusic={pause:pauseMusic,resume:startMusic,isPlaying:function(){return playing;}};
 
 /* ============ 愿望签 ============ */
 var LOTTERY=[
   '🌟 签文：所求皆如愿，所行化坦途，十八岁一路开花。',
   '📚 签文：科科不挂科，绩点节节高，想去的地方都能到达。',
-  '💚 签文：平安喜乐常相伴，身边永远有疼爱你的人。',
+  '💚 签文：平安喜乐常相伴，身边一直有疼爱你的人。',
   '🎈 签文：勇敢去尝试，去遇见，去成为更闪亮的自己。',
   '🍰 签文：日子有甜有暖，笑口常开，烦恼绕道走。',
   '✨ 签文：新的一岁，健康、自由、被爱包围，万事顺意。'
@@ -1117,13 +1562,29 @@ function entrySparks(){
   }
 }
 var ey=$('entry-yes'); if(ey) ey.addEventListener('click',function(){ enter(true); });
+/* 「稍后再看」：先放烟花，再弹确认框 */
+var laterModal=$('confirm-later'), laterOk=$('later-ok'), laterCancel=$('later-cancel');
 var en=$('entry-no');  if(en) en.addEventListener('click',function(){
   clearInterval(secTimer);
   entrySparks();
   if(typeof launchFirework==='function'){
-    launchFirework(W*0.3, H*0.3); launchFirework(W*0.7, H*0.3);
+    launchFirework(W*0.22, H*0.26);
+    launchFirework(W*0.5,  H*0.18);
+    launchFirework(W*0.78, H*0.28);
   }
-  toast('好呀，等你想回来了，再点「打开生日祝福」～🎁');
+  if(laterModal) laterModal.classList.add('show');
+});
+if(laterOk) laterOk.addEventListener('click',function(){
+  if(laterModal) laterModal.classList.remove('show');
+  /* 确定：留在开场页，不进入主页 */
+  var es=$('entry-sec'), bi=$('entry-bar-i');
+  if(es) es.textContent='—';
+  if(bi) bi.style.width='0%';
+  toast('已留在开场页，想回来时点「打开生日祝福」🎁');
+});
+if(laterCancel) laterCancel.addEventListener('click',function(){
+  if(laterModal) laterModal.classList.remove('show');
+  enter(true);
 });
 
 var sec=5;
@@ -1136,10 +1597,34 @@ var secTimer=setInterval(function(){
 },1000);
 
 /* ============ 回到顶部 ============ */
-var bt=$('back-top');
+var bt=$('back-top'), sbi=$('scroll-bar-i'), sbBear=$('sb-bear'), sbBar=$('scroll-bar');
+var lastBearX=-999, pawAcc=0, lastScrollY=0;
 function onScroll(){
-  if(!bt) return;
-  if(window.scrollY>320) bt.classList.add('show'); else bt.classList.remove('show');
+  if(bt){
+    if(window.scrollY>320) bt.classList.add('show'); else bt.classList.remove('show');
+  }
+  var max=document.documentElement.scrollHeight-window.innerHeight;
+  var p=max>0?Math.min(window.scrollY/max,1):0;
+  if(sbi) sbi.style.width=(p*100).toFixed(2)+'%';
+  if(sbBear){
+    var w=window.innerWidth;
+    var x=Math.min(Math.max(p*(w-24),2),w-24);
+    if(Math.abs(x-lastBearX)<0.4 && Math.abs(window.scrollY-lastScrollY)<2) return;
+    sbBear.style.left=x+'px';
+    if(x>lastBearX+0.4 && sbBar && x-lastBearX>8){
+      pawAcc+=x-lastBearX;
+      if(pawAcc>26){
+        pawAcc=0;
+        var paw=document.createElement('span');
+        paw.className='sb-paw'; paw.textContent='🐾';
+        paw.style.left=(x-8)+'px';
+        sbBar.appendChild(paw);
+        setTimeout(function(){ paw.remove(); },1500);
+      }
+    } else if(x<lastBearX-0.4){ pawAcc=0; }
+    lastBearX=x;
+    lastScrollY=window.scrollY;
+  }
 }
 addEventListener('scroll',onScroll,{passive:true});
 onScroll();
@@ -1174,10 +1659,38 @@ if('IntersectionObserver' in window){
   document.querySelectorAll('.reveal').forEach(function(el){ el.classList.add('show'); });
 }
 
+/* ============ 生日影像 ============ */
+var fv=$('film-video'), fc=$('film-cover');
+if(fv){
+  fv.addEventListener('loadeddata',function(){
+    if(fc) fc.classList.remove('hide');
+  });
+  fv.addEventListener('play',function(){
+    fv.classList.add('playing');
+    if(fc) fc.classList.add('hide');
+    if(playing){ pauseMusic(); toast('播放影像，背景音乐已暂停 🎬'); }
+  });
+  fv.addEventListener('ended',function(){
+    fv.classList.remove('playing');
+    if(fc){
+      fc.classList.remove('hide');
+      var tx=fc.querySelector('.film-cover-text');
+      if(tx) tx.textContent='再看一遍 · 十二月祝福影像';
+    }
+    if(!playing){ startMusic(); toast('影像看完啦，背景音乐继续 🎵'); }
+  });
+  if(fc) fc.addEventListener('click',function(){
+    try{
+      var pr=fv.play();
+      if(pr && pr.catch){ pr.catch(function(){}); }
+    }catch(e){}
+  });
+}
+
 /* ============ 心语轮播 ============ */
 var WHISPERS=[
   '愿莲莲新的一岁，眼里有光，心中有梦，脚下有路。',
-  '愿你被世界温柔以待，笑容永远像今天这样明亮。',
+  '愿你被世界温柔以待，笑容一直像今天这样明亮。',
   '愿学业稳步向前，科科顺利，想去的地方都能到达。',
   '愿你有乘风破浪的勇气，也有停下来歇一歇的从容。',
   '愿三餐四季有甜有暖，身边常有疼爱你的人。',
@@ -1205,6 +1718,151 @@ updateMusicUI();
   console.error('页面脚本异常：',err);
   document.body.classList.remove('js-on');
 }
+})();
+</script>
+
+<script>
+/* ================= 小钢琴 ================= */
+(function(){
+  "use strict";
+  if(document.getElementById('piano-inited')) return;
+  var modal=document.getElementById('piano-modal');
+  var keysBox=document.getElementById('piano-keys');
+  var openBtn=document.getElementById('piano-open');
+  if(!modal||!keysBox||!openBtn) return;
+
+  var WHITE=[60,62,64,65,67,69,71,72,74,76,77,79,81,83];
+  var BLACK=[{n:61,after:0},{n:63,after:1},{n:66,after:3},{n:68,after:4},{n:70,after:5},
+             {n:73,after:7},{n:75,after:8},{n:78,after:10},{n:80,after:11},{n:82,after:12}];
+  var NAMES={60:'C4',62:'D4',64:'E4',65:'F4',67:'G4',69:'A4',71:'B4',72:'C5',74:'D5',76:'E5',77:'F5',79:'G5',81:'A5',83:'B5'};
+
+  var ctx=null, master=null;
+  function ensure(){
+    if(!ctx){
+      var AC=window.AudioContext||window.webkitAudioContext;
+      if(!AC) return false;
+      ctx=new AC(); master=ctx.createGain(); master.gain.value=.9; master.connect(ctx.destination);
+    }
+    if(ctx.state==='suspended') ctx.resume();
+    return true;
+  }
+  var noteMap={}, keyMap={};
+  WHITE.forEach(function(n,i){
+    var k=document.createElement('div');
+    k.className='pk-white'; k.setAttribute('data-note',n); k.setAttribute('role','button');
+    k.setAttribute('aria-label',NAMES[n]||('note'+n));
+    var l=document.createElement('span'); l.className='pk-label'; l.textContent=NAMES[n]||'';
+    k.appendChild(l);
+    keysBox.appendChild(k);
+    keyMap[n]=k;
+  });
+  BLACK.forEach(function(b){
+    var whiteW=100/WHITE.length;
+    var k=document.createElement('div');
+    k.className='pk-black'; k.setAttribute('data-note',b.n);
+    k.style.width='calc('+(whiteW*.62)+'% )';
+    k.style.left='calc('+((b.after+1)*whiteW)+'% - '+(whiteW*.31)+'%)';
+    keysBox.appendChild(k);
+    keyMap[b.n]=k;
+  });
+
+  function freq(n){ return 440*Math.pow(2,(n-69)/12); }
+  function playNote(n,when,dur){
+    if(!ensure()) return;
+    var t=when||ctx.currentTime+.01;
+    var d=dur||1.1;
+    var g=ctx.createGain();
+    var o1=ctx.createOscillator(), o2=ctx.createOscillator(), o3=ctx.createOscillator();
+    o1.type='triangle'; o1.frequency.value=freq(n);
+    o2.type='sine';     o2.frequency.value=freq(n)*2;
+    o3.type='sine';     o3.frequency.value=freq(n)*3;
+    var g2=ctx.createGain(), g3=ctx.createGain();
+    g2.gain.value=.28; g3.gain.value=.12;
+    o1.connect(g); o2.connect(g2); g2.connect(g); o3.connect(g3); g3.connect(g);
+    g.connect(master);
+    g.gain.setValueAtTime(0,t);
+    g.gain.linearRampToValueAtTime(.34,t+.012);
+    g.gain.exponentialRampToValueAtTime(.12,t+.22);
+    g.gain.exponentialRampToValueAtTime(.0001,t+d);
+    [o1,o2,o3].forEach(function(o){ o.start(t); o.stop(t+d+.05); });
+  }
+  function flash(n){
+    var k=keyMap[n]; if(!k) return;
+    k.classList.add('active');
+    setTimeout(function(){ k.classList.remove('active'); },170);
+    var r=k.getBoundingClientRect();
+    var f=document.createElement('span');
+    f.className='pk-float'; f.textContent='♪';
+    f.style.left=(r.left+r.width/2)+'px'; f.style.top=(r.top-4)+'px';
+    document.body.appendChild(f);
+    setTimeout(function(){ f.remove(); },1000);
+  }
+  // 交互
+  function press(n){ playNote(n); flash(n); }
+  keysBox.addEventListener('pointerdown',function(ev){
+    var k=ev.target.closest?ev.target.closest('[data-note]'):null;
+    if(!k) return;
+    ev.preventDefault();
+    press(parseInt(k.getAttribute('data-note'),10));
+  });
+  document.addEventListener('keydown',function(ev){
+    if(!modal.classList.contains('show')) return;
+    var map={'z':60,'x':62,'c':64,'v':65,'b':67,'n':69,'m':71,'q':72,'w':74,'e':76,'r':77,'t':79,'y':81,'u':83};
+    var n=map[ev.key.toLowerCase()];
+    if(n){ ev.preventDefault(); press(n); }
+  });
+
+  // 生日歌演示
+  var DEMO=[
+    [67,.45],[67,.28],[69,.6],[67,.6],[72,.6],[71,.9],
+    [67,.45],[67,.28],[69,.6],[67,.6],[74,.6],[72,.9],
+    [67,.45],[67,.28],[79,.6],[76,.6],[72,.6],[71,.6],[69,.9],
+    [77,.45],[77,.28],[76,.6],[72,.6],[74,.6],[72,1.1]
+  ];
+  var demoTimer=null;
+  function stopDemo(){ if(demoTimer){ demoTimer.forEach(clearTimeout); demoTimer=null; } }
+  document.getElementById('piano-stop').addEventListener('click',function(){
+    stopDemo();
+    document.getElementById('piano-hint').textContent='已停止 · 想弹什么，自己来';
+  });
+  document.getElementById('piano-demo').addEventListener('click',function(){
+    stopDemo(); ensure();
+    document.getElementById('piano-hint').textContent='正在弹《生日快乐》…';
+    var t=ctx.currentTime+.15, timers=[];
+    DEMO.forEach(function(it){
+      var n=it[0], beat=it[1];
+      playNote(n,t,beat*1.1);
+      var at=t;
+      timers.push(setTimeout(function(){ flash(n); },Math.max(0,(at-ctx.currentTime)*1000)));
+      t+=beat;
+    });
+    demoTimer=timers;
+    timers.push(setTimeout(function(){
+      document.getElementById('piano-hint').textContent='弹完啦 · 换你来试试 👏';
+      demoTimer=null;
+    },(t-ctx.currentTime)*1000+300));
+  });
+
+  // 开关
+  var bgWasPlaying=false;
+  function openPiano(){
+    modal.classList.add('show'); modal.setAttribute('aria-hidden','false');
+    document.body.style.overflow='hidden';
+    var bg=window.__bgMusic;
+    bgWasPlaying=false;
+    if(bg&&bg.isPlaying()){ bgWasPlaying=true; bg.pause(); }
+  }
+  function closePiano(){
+    modal.classList.remove('show'); modal.setAttribute('aria-hidden','true');
+    document.body.style.overflow='';
+    stopDemo();
+    var bg=window.__bgMusic;
+    if(bgWasPlaying&&bg){ bg.resume(); bgWasPlaying=false; }
+  }
+  openBtn.addEventListener('click',openPiano);
+  document.getElementById('piano-close').addEventListener('click',closePiano);
+  modal.addEventListener('click',function(ev){ if(ev.target===modal) closePiano(); });
+  document.addEventListener('keydown',function(ev){ if(ev.key==='Escape') closePiano(); });
 })();
 </script>
 </body>
