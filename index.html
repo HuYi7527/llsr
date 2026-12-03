@@ -1428,13 +1428,18 @@ function tickStats(){
   var xusui = now.getFullYear() - BIRTH.getFullYear() + 1;
   var ae=$('stat-age'), ae2=$('stat-age-extra'), ad=$('stat-days'), xs=$('stat-xusui');
   if(ae) ae.textContent = age + ' 岁';
-  if(ae2) ae2.textContent = (age+1 === 18) ? '即将迎来 18 岁成人礼' : '即将迎来 ' + (age+1) + ' 岁';
+  if(ae2){
+    if(age < 18) ae2.textContent = '即将迎来 18 岁成人礼';
+    else if(age === 18) ae2.textContent = '已经成年啦 · 十八岁的第一年';
+    else ae2.textContent = '即将迎来 ' + (age+1) + ' 岁';
+  }
   if(xs) xs.textContent = xusui + ' 岁';
   if(ad) ad.textContent = Math.floor((now - BIRTH)/86400000).toLocaleString();
 
   fillCountdown('cd', nextBirthday(now) - now);
   fillCountdown('ld', nextLunarBirthday(now) - now);
 }
+
 
 /* ============ 背景：星光 + 气球 + 飘落花瓣 ============ */
 var canvas=$('bg-canvas');
