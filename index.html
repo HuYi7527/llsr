@@ -322,21 +322,23 @@ section{padding:50px 0}
 .whisper .wh-label{display:block;font-family:"Noto Sans SC",sans-serif;font-size:12px;color:var(--muted);letter-spacing:2px;margin-bottom:8px}
 
 /* ===== 生日影像 ===== */
-.film-stage{max-width:860px;margin:0 auto}
-.film-frame{position:relative;padding:12px;border-radius:32px;
+.film-stage{max-width:480px;margin:0 auto}
+.film-frame{position:relative;padding:12px;border-radius:32px;max-width:454px;margin:0 auto;
   background:linear-gradient(145deg,color-mix(in srgb,var(--mint) 55%,transparent),color-mix(in srgb,var(--lilac) 30%,transparent) 45%,color-mix(in srgb,var(--gold) 35%,transparent));
   box-shadow:0 28px 70px rgba(4,18,10,.5),0 0 60px color-mix(in srgb,var(--leaf) 22%,transparent);transition:.4s}
 .film-frame:hover{transform:translateY(-4px);box-shadow:0 34px 84px rgba(4,18,10,.55),0 0 80px color-mix(in srgb,var(--leaf) 30%,transparent)}
 .film-frame::before{content:"";position:absolute;inset:-2px;border-radius:34px;padding:1.5px;
   background:linear-gradient(150deg,var(--mint),transparent 35%,transparent 65%,var(--lilac));
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;opacity:.85}
-.film-inner{position:relative;border-radius:22px;overflow:hidden;aspect-ratio:16/9;
+/* 竖版 9:16 原生画幅：按视频真实比例开框，整段画面完整显示、不裁切 */
+.film-inner{position:relative;border-radius:22px;overflow:hidden;
+  aspect-ratio:9/16;width:100%;max-width:430px;margin:0 auto;
   background:
-    linear-gradient(160deg,rgba(6,22,13,.32),rgba(4,16,10,.55)),
-    url("photo2.jpg") center/cover no-repeat,
+    linear-gradient(160deg,rgba(6,22,13,.28),rgba(4,16,10,.5)),
+    url("video_poster.jpg") center/cover no-repeat,
     linear-gradient(150deg,#0a2a1a,#06170f 70%);
   box-shadow:inset 0 0 0 1px rgba(255,255,255,.06)}
-.film-video{width:100%;height:100%;display:block;object-fit:cover;background:#04120a}
+.film-video{width:100%;height:100%;display:block;object-fit:contain;background:#04120a}
 /* 未播放时不显示原生控制条，由封面承担引导 */
 .film-video::-webkit-media-controls-enclosure{display:none}
 .film-video.playing::-webkit-media-controls-enclosure{display:block}
@@ -344,6 +346,10 @@ section{padding:50px 0}
   background:radial-gradient(circle at 50% 45%,rgba(6,26,16,.25),rgba(4,14,9,.72));backdrop-filter:blur(1px);transition:.35s}
 .film-cover:hover{background:radial-gradient(circle at 50% 45%,rgba(6,26,16,.1),rgba(4,14,9,.6))}
 .film-cover.hide{opacity:0;pointer-events:none;visibility:hidden}
+.film-load{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(4,18,10,.32);opacity:0;pointer-events:none;transition:opacity .25s;z-index:4}
+.film-load.on{opacity:1}
+.film-load span{width:34px;height:34px;border-radius:50%;border:2.5px solid rgba(255,255,255,.22);border-top-color:var(--mint);animation:filmSpin .85s linear infinite}
+@keyframes filmSpin{to{transform:rotate(360deg)}}
 .film-play{width:78px;height:78px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:26px;color:#04210f;
   background:linear-gradient(140deg,var(--mint),var(--leaf));box-shadow:0 12px 34px rgba(0,0,0,.45),0 0 0 0 color-mix(in srgb,var(--mint) 60%,transparent);
   animation:playPulse 2.4s ease-out infinite;padding-left:4px}
@@ -669,12 +675,11 @@ body.js-on .reveal.show{opacity:1;transform:none}
   section{padding:36px 0}
   header{padding:38px 0 20px}
   .gallery-grid{gap:14px}
-  .film-inner{aspect-ratio:4/3}
   .film-frame{padding:8px;border-radius:26px}
-  .film-inner{border-radius:18px}
+  .film-inner{border-radius:18px;max-width:none}
 }
 @media(max-width:520px){
-  .film-inner{aspect-ratio:1/1}
+  .film-inner{max-width:none}
   .film-play{width:60px;height:60px;font-size:21px}
   .film-cover-text{font-size:13px;letter-spacing:1px}
   .film-badge{font-size:11px;padding:5px 10px;top:10px;left:10px}
@@ -1157,15 +1162,16 @@ body.js-on .reveal.show{opacity:1;transform:none}
       <div class="film-inner">
         <span class="film-badge"><i></i> 12月祝福 · 羊年将至</span>
         <video id="film-video" class="film-video" controls playsinline webkit-playsinline x5-playsinline
-               x5-video-player-type="h5" x5-video-player-fullscreen="true" preload="metadata"
+               x5-video-player-type="h5" x5-video-player-fullscreen="true" preload="none"
                controlslist="nodownload" disablepictureinpicture
-               poster="photo2.jpg">
+               poster="video_poster.jpg">
           <source src="llsr.mp4" type="video/mp4">
         </video>
         <button class="film-cover" id="film-cover" type="button" aria-label="播放十二月祝福影像">
           <span class="film-play">▶</span>
           <span class="film-cover-text">点击播放 · 十二月祝福影像</span>
         </button>
+        <div class="film-load" id="film-load"><span></span></div>
       </div>
     </div>
     <div class="film-note reveal" id="film-note">
@@ -1833,10 +1839,16 @@ if('IntersectionObserver' in window){
 }
 
 /* ============ 生日影像 ============ */
-var fv=$('film-video'), fc=$('film-cover');
+var fv=$('film-video'), fc=$('film-cover'), fl=$('film-load');
 if(fv){
+  /* 首帧懒加载：进页面不下载视频，点了才开始载，避免整页卡顿 */
   fv.addEventListener('loadeddata',function(){
-    if(fc) fc.classList.remove('hide');
+    /* 只在未播放时才回显封面，避免懒加载触发 loadeddata 把已隐藏的封面又拉回来 */
+    if(fc && fv.paused) fc.classList.remove('hide');
+  });
+  fv.addEventListener('waiting',function(){ if(fl) fl.classList.add('on'); });
+  ['playing','canplay','timeupdate','seeking'].forEach(function(ev){
+    fv.addEventListener(ev,function(){ if(fl) fl.classList.remove('on'); });
   });
   fv.addEventListener('play',function(){
     fv.classList.add('playing');
@@ -1854,10 +1866,16 @@ if(fv){
   });
   if(fc) fc.addEventListener('click',function(){
     try{
+      if(!fv.getAttribute('data-ready')){ fv.setAttribute('data-ready','1'); fv.load(); }
+      if(fl) fl.classList.add('on');
       var pr=fv.play();
-      if(pr && pr.catch){ pr.catch(function(){}); }
-    }catch(e){}
+      if(pr && pr.catch){ pr.catch(function(){
+        setTimeout(function(){ try{ fv.play(); }catch(e){} if(fl) fl.classList.remove('on'); },150);
+      }); }
+    }catch(e){ if(fl) fl.classList.remove('on'); }
   });
+  /* 播放结束回到封面时，清掉缓冲遮罩 */
+  fv.addEventListener('pause',function(){ if(fl) fl.classList.remove('on'); });
 }
 
 /* ============ 心语轮播 ============ */
